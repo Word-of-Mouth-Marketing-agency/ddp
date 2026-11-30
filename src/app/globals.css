@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+@import '@fontsource/kanit/400.css';
+@import '@fontsource/kanit/700.css';
+@import '@fontsource/noto-sans-arabic/400.css';
+
+@theme {
+  --color-brand-red: #d52031;
+  --color-industrial-slate: #4b4c5e;
+  --color-dark-charcoal: #1b242b;
+  --color-muted-steel: #6f707e;
+  --font-sans: 'Kanit', 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
+  --font-arabic: 'Noto Sans Arabic', 'Kanit', Tahoma, Arial, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  background: var(--color-dark-charcoal);
+  color: #f4f5f6;
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--color-dark-charcoal);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-dark-charcoal);
+  color: inherit;
+  font-family: inherit;
+}
+
+html[lang='ar'] {
+  font-family: var(--font-arabic);
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-brand-red);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 10;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  transform: translateY(-200%);
+  padding: 0.75rem 1rem;
+  background: var(--color-brand-red);
+  color: #fff;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

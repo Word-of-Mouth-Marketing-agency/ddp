@@ -1,0 +1,1 @@
+Add scoped motion helpers here. Register and clean up GSAP plugins within the component that uses them; do not create a global animation instance. Respect `prefers-reduced-motion` and avoid importing animation code on routes that do not need it.
