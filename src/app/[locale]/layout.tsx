@@ -1,15 +1,40 @@
 import type { Metadata } from 'next';
-import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { getMessages, setRequestLocale } from 'next-intl/server';
+import { hasLocale } from 'next-intl';
+import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { MotionPrimer } from '@/components/home/motion-prime';
 import { routing } from '@/i18n/routing';
 import '../globals.css';
 
-export const metadata: Metadata = {
-  title: 'DDP Egypt | Setup',
-  description: 'DDP Egypt website setup placeholder.',
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title:
+      locale === 'ar'
+        ? 'دي دي بي مصر | الشحن والخدمات اللوجستية'
+        : 'DDP Egypt | Freight Forwarding & Logistics',
+    description:
+      locale === 'ar'
+        ? 'خدمات الشحن الجوي والبحري والبري والتخليص الجمركي والتسليم من الباب إلى الباب.'
+        : 'DDP Egypt coordinates air, maritime and road freight, customs clearance and door-to-door delivery.',
+    icons: {
+      icon: [{ url: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' }],
+    },
+    alternates: {
+      canonical:
+        locale === 'ar' ? 'https://ddpegypt.com/ar/' : 'https://ddpegypt.com/',
+      languages: {
+        en: 'https://ddpegypt.com/',
+        ar: 'https://ddpegypt.com/ar/',
+      },
+    },
+  };
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -29,16 +54,14 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
-  const messages = await getMessages();
   const direction = locale === 'ar' ? 'rtl' : 'ltr';
 
   return (
-    <html lang={locale} dir={direction}>
-      <body>
-        <NextIntlClientProvider messages={messages}>
-          {children}
-        </NextIntlClientProvider>
-      </body>
+    <html lang={locale} dir={direction} suppressHydrationWarning>
+      <head>
+        <MotionPrimer />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

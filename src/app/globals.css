@@ -1,15 +1,17 @@
 @import 'tailwindcss';
 @import '@fontsource/kanit/400.css';
+@import '@fontsource/kanit/latin-600.css';
 @import '@fontsource/kanit/700.css';
-@import '@fontsource/noto-sans-arabic/400.css';
+@import '@fontsource/cairo/arabic-400.css';
+@import '@fontsource/cairo/arabic-700.css';
 
 @theme {
   --color-brand-red: #d52031;
   --color-industrial-slate: #4b4c5e;
   --color-dark-charcoal: #1b242b;
   --color-muted-steel: #6f707e;
-  --font-sans: 'Kanit', 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
-  --font-arabic: 'Noto Sans Arabic', 'Kanit', Tahoma, Arial, sans-serif;
+  --font-sans: 'Kanit', Tahoma, Arial, sans-serif;
+  --font-arabic: 'Cairo', 'Kanit', Tahoma, Arial, sans-serif;
 }
 
 :root {
@@ -21,6 +23,43 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scrollbar-color: var(--color-brand-red) var(--color-dark-charcoal);
+  scrollbar-width: auto;
+}
+
+:root::-webkit-scrollbar {
+  width: 14px;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--color-dark-charcoal);
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid var(--color-dark-charcoal);
+  border-radius: 999px;
+  background-color: var(--color-brand-red);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #b91728;
+}
+
+::selection,
+*::selection {
+  background: var(--color-brand-red);
+  color: #fff;
+}
+
+::-moz-selection,
+*::-moz-selection {
+  background: var(--color-brand-red);
+  color: #fff;
 }
 
 *,
@@ -30,12 +69,10 @@
 }
 
 html {
-  min-width: 320px;
   background: var(--color-dark-charcoal);
 }
 
 body {
-  min-width: 320px;
   min-height: 100vh;
   margin: 0;
   background: var(--color-dark-charcoal);

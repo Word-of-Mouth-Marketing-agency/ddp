@@ -1,34 +1,16 @@
-import { getTranslations, setRequestLocale } from 'next-intl/server';
-import Link from 'next/link';
-import type { Locale } from '@/i18n/routing';
+import { Homepage } from '@/components/home/homepage';
+import { hasLocale } from 'next-intl';
+import { setRequestLocale } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+import { routing } from '@/i18n/routing';
 
-export default async function LocaleSetupPage({
+export default async function Page({
   params,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const t = await getTranslations('Setup');
-
-  return (
-    <>
-      <a className="skip-link" href="#main-content">
-        {t('skipToContent')}
-      </a>
-      <main id="main-content">
-        <h1>{t('title')}</h1>
-        <p>{t('description')}</p>
-        <p>
-          <Link href="/en/" lang="en" dir="ltr" prefetch={false}>
-            {t('english')}
-          </Link>{' '}
-          ·{' '}
-          <Link href="/ar/" lang="ar" dir="rtl" prefetch={false}>
-            {t('arabic')}
-          </Link>
-        </p>
-      </main>
-    </>
-  );
+  return <Homepage locale={locale} />;
 }

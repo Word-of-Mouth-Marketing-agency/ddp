@@ -3,4 +3,5 @@ node_modules/
 out/
 build/
 pnpm-lock.yaml
+public/assets/3d/*.geojson
 next-env.d.ts

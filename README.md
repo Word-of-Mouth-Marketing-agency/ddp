@@ -1,11 +1,13 @@
 # DDP Egypt website
 
-Static Next.js foundation for the DDP Egypt corporate website. The current pages are setup placeholders; homepage design notes are needed before visual sections are added.
+Static Next.js homepage for DDP Egypt. English is available at `/` and `/en/`, and Arabic at `/ar/`. The quote form opens a draft in the visitor’s email app.
+
+Photography, map data, and brand asset credits are in [ASSET-SOURCES.md](./ASSET-SOURCES.md).
 
 ## Requirements
 
 - Node.js 24 (see `.nvmrc`)
-- pnpm 11.1.1
+- pnpm 12.24.0
 
 ## Commands
 
@@ -14,6 +16,7 @@ pnpm install
 pnpm dev
 pnpm lint
 pnpm typecheck
+pnpm format:check
 pnpm build
 ```
 
