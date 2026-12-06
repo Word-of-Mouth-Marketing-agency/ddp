@@ -1,5 +1,5 @@
 const en = {
-  nav: ['Home', 'About Us', 'Services', 'Industries', 'Blog', 'Contact'],
+  nav: ['Home', 'About Us', 'Services', 'Industries', 'Contact', 'Blog'],
   skip: 'Skip to content',
   menu: 'Menu',
   quote: 'Get a Quote',
@@ -46,19 +46,15 @@ const en = {
   industryTag: 'Industries',
   industryTitle: 'Built around your industry.',
   industryIntro: 'Logistics planned around the needs of each sector.',
-  industries: [
-    'Automotive',
-    'Textiles',
-    'Chemicals',
-    'Construction',
-    'Electronics',
-    'Healthcare',
-    'Food',
-    'Renewable Energy',
-    'Furniture',
-  ],
+  industries: ['Automotive', 'Electronics', 'Healthcare', 'Food', 'Furniture'],
   previous: 'Previous industries',
   next: 'Next industries',
+  marqueePhrases: [
+    'Global Shipping',
+    'Freight Forwarding',
+    'Worldwide Delivery',
+    'Logistics Solutions',
+  ],
   faqTag: 'Frequently asked questions',
   faqTitle: 'Good to know before you ship.',
   faqIntro:
@@ -102,7 +98,7 @@ const en = {
   emailFallback: 'Email the freight team directly',
 };
 const ar: typeof en = {
-  nav: ['الرئيسية', 'من نحن', 'الخدمات', 'القطاعات', 'المدونة', 'اتصل بنا'],
+  nav: ['الرئيسية', 'من نحن', 'الخدمات', 'القطاعات', 'اتصل بنا', 'المدونة'],
   skip: 'انتقل إلى المحتوى',
   menu: 'القائمة',
   quote: 'اطلب عرض سعر',
@@ -141,17 +137,19 @@ const ar: typeof en = {
   industryIntro: 'خدمات لوجستية تراعي احتياجات كل قطاع.',
   industries: [
     'السيارات',
-    'المنسوجات',
-    'الكيماويات',
-    'البناء',
     'الإلكترونيات',
     'الرعاية الصحية',
     'الأغذية',
-    'الطاقة المتجددة',
     'الأثاث',
   ],
   previous: 'القطاعات السابقة',
   next: 'القطاعات التالية',
+  marqueePhrases: [
+    'الشحن الدولي',
+    'تنسيق الشحن',
+    'التوصيل حول العالم',
+    'الحلول اللوجستية',
+  ],
   faqTag: 'الأسئلة الشائعة',
   faqTitle: 'ما تحتاج إلى معرفته قبل الشحن.',
   faqIntro: 'إجابات سريعة عن خدماتنا والتفاصيل التي تساعدنا على تخطيط شحنتك.',
@@ -201,6 +199,6 @@ export const navigation = [
   '#about',
   '#services',
   '#industries',
-  'https://ddpegypt.com/blog/',
   '#contact',
 ];
+export const headerNavigation = [0, 1, 2, 5, 4] as const;

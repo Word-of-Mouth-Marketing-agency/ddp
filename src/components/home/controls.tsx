@@ -9,7 +9,7 @@ import {
   type PointerEvent,
 } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, Menu, X } from 'lucide-react';
-import { contactEmail, navigation, type HomeCopy } from './content';
+import { contactEmail, headerNavigation, type HomeCopy } from './content';
 import { Brand, QuoteLink } from './links';
 
 export type HeaderCopy = Pick<
@@ -198,15 +198,14 @@ export function Header({
           className="site-nav"
           aria-label={copy.footerExplore}
         >
-          {navigation.map((href, index) => (
-            <a
-              key={href}
-              href={href}
+          {headerNavigation.map((index) => (
+            <button
+              key={index}
+              type="button"
               aria-current={index === 0 ? 'page' : undefined}
-              onClick={() => setOpen(false)}
             >
               {copy.nav[index]}
-            </a>
+            </button>
           ))}
         </nav>
         <div className="header-actions">
@@ -387,15 +386,15 @@ export function Header({
             </button>
           </div>
           <nav className="mobile-menu-nav" aria-label={copy.footerExplore}>
-            {navigation.map((href, index) => (
-              <a
-                key={href}
-                href={href}
+            {headerNavigation.map((index) => (
+              <button
+                key={index}
+                type="button"
                 aria-current={index === 0 ? 'page' : undefined}
                 onClick={() => closeMobileMenu()}
               >
                 {copy.nav[index]}
-              </a>
+              </button>
             ))}
           </nav>
           <div className="mobile-menu-quote">
@@ -518,6 +517,7 @@ export function IndustryRail({
   const container = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLUListElement>(null);
   const segmentWidth = useRef(0);
+  const autoplaying = useRef(false);
   const drag = useRef<{ x: number; position: number } | null>(null);
   const rtlModel = useRef<RtlScrollModel>('negative');
 
@@ -532,6 +532,7 @@ export function IndustryRail({
     ) => writeRailPosition(rail, position, rtl, rtlModel.current, behavior);
 
     let activeFrame = 0;
+    let normalizeTimer = 0;
     let hasPositioned = false;
     const updateActiveCard = () => {
       const items = Array.from(
@@ -584,6 +585,10 @@ export function IndustryRail({
     };
 
     const normalize = () => {
+      if (autoplaying.current) {
+        updateActiveCard();
+        return;
+      }
       const segment = segmentWidth.current;
       if (segment > 0) {
         let position = readPosition();
@@ -602,7 +607,13 @@ export function IndustryRail({
       if (activeFrame) return;
       activeFrame = window.requestAnimationFrame(() => {
         activeFrame = 0;
-        normalize();
+        updateActiveCard();
+        if (autoplaying.current) return;
+        window.clearTimeout(normalizeTimer);
+        normalizeTimer = window.setTimeout(() => {
+          normalizeTimer = 0;
+          normalize();
+        }, 140);
       });
     };
 
@@ -613,10 +624,13 @@ export function IndustryRail({
     window.addEventListener('resize', measure, { passive: true });
 
     return () => {
+      autoplaying.current = false;
+      delete rail.dataset.autoplaying;
       rail.removeEventListener('scroll', onScroll);
       resizeObserver.disconnect();
       window.removeEventListener('resize', measure);
       if (activeFrame) window.cancelAnimationFrame(activeFrame);
+      window.clearTimeout(normalizeTimer);
     };
   }, [itemCount, rtl]);
 
@@ -626,13 +640,23 @@ export function IndustryRail({
     if (!carousel || !rail || itemCount === 0) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let visible = false;
+    const isInViewport = () => {
+      const bounds = carousel.getBoundingClientRect();
+      return (
+        bounds.bottom > 0 &&
+        bounds.top < window.innerHeight &&
+        bounds.right > 0 &&
+        bounds.left < window.innerWidth
+      );
+    };
+    let visible = isInViewport();
     let hovered = false;
     let focusedByKeyboard = false;
     let pointerDown = false;
     let pageVisible = !document.hidden;
     let autoplayTimer = 0;
     let animationFrame = 0;
+    let visibilityFrame = 0;
     let focusCheckTimer = 0;
     let animationStartedAt: number | undefined;
     let animationFrom = 0;
@@ -668,6 +692,8 @@ export function IndustryRail({
         animationFrame = 0;
       }
       animationStartedAt = undefined;
+      autoplaying.current = false;
+      delete rail.dataset.autoplaying;
     };
 
     const reconcile = () => {
@@ -688,9 +714,11 @@ export function IndustryRail({
       const segment = segmentWidth.current;
       let position = readRailPosition(rail, rtl, rtlModel.current);
 
-      // Recenter within the identical cloned track before crossing a loop edge.
-      // This keeps the visual position continuous while the next card advances.
-      if (segment > 0 && position + step >= segment * 2) {
+      // Keep the scroll position in the middle clone while the card moves.
+      // Recentring during an active scroll fights the scroll listener and can
+      // flash the rail. If manual scrolling left the middle clone, normalize
+      // once before starting the transition.
+      if (segment > 0 && position >= segment * 2) {
         position -= segment;
         writeRailPosition(rail, position, rtl, rtlModel.current);
       } else if (segment > 0 && position < segment) {
@@ -701,11 +729,15 @@ export function IndustryRail({
       animationFrom = readRailPosition(rail, rtl, rtlModel.current);
       animationTo = animationFrom + step;
       animationStartedAt = undefined;
+      autoplaying.current = true;
+      rail.dataset.autoplaying = 'true';
 
       const tick = (now: number) => {
         if (!canAutoplay()) {
           animationFrame = 0;
           animationStartedAt = undefined;
+          autoplaying.current = false;
+          delete rail.dataset.autoplaying;
           return;
         }
         animationStartedAt ??= now;
@@ -720,7 +752,14 @@ export function IndustryRail({
         } else {
           animationFrame = 0;
           animationStartedAt = undefined;
-          writeRailPosition(rail, animationTo, rtl, rtlModel.current);
+          let settledPosition = animationTo;
+          if (segment > 0) {
+            while (settledPosition < segment) settledPosition += segment;
+            while (settledPosition >= segment * 2) settledPosition -= segment;
+          }
+          writeRailPosition(rail, settledPosition, rtl, rtlModel.current);
+          autoplaying.current = false;
+          delete rail.dataset.autoplaying;
         }
       };
 
@@ -765,17 +804,26 @@ export function IndustryRail({
       reconcile();
     };
     const onMotionPreferenceChange = () => reconcile();
+    const onViewportChange = () => {
+      if (visibilityFrame) return;
+      visibilityFrame = window.requestAnimationFrame(() => {
+        visibilityFrame = 0;
+        const nextVisible = isInViewport();
+        if (nextVisible === visible) return;
+        visible = nextVisible;
+        reconcile();
+      });
+    };
 
     const observer =
       typeof IntersectionObserver === 'undefined'
         ? null
-        : new IntersectionObserver(([entry]) => {
-            visible = Boolean(entry?.isIntersecting);
+        : new IntersectionObserver(() => {
+            visible = isInViewport();
             reconcile();
           });
 
-    if (observer) observer.observe(carousel);
-    else visible = true;
+    observer?.observe(carousel);
 
     carousel.addEventListener('pointerenter', onPointerEnter);
     carousel.addEventListener('pointerleave', onPointerLeave);
@@ -786,6 +834,8 @@ export function IndustryRail({
     window.addEventListener('pointercancel', onPointerUp, { passive: true });
     document.addEventListener('visibilitychange', onVisibilityChange);
     reducedMotion.addEventListener('change', onMotionPreferenceChange);
+    window.addEventListener('scroll', onViewportChange, { passive: true });
+    window.addEventListener('resize', onViewportChange, { passive: true });
     reconcile();
 
     return () => {
@@ -793,6 +843,7 @@ export function IndustryRail({
       stopAnimation();
       window.clearTimeout(focusCheckTimer);
       observer?.disconnect();
+      if (visibilityFrame) window.cancelAnimationFrame(visibilityFrame);
       carousel.removeEventListener('pointerenter', onPointerEnter);
       carousel.removeEventListener('pointerleave', onPointerLeave);
       carousel.removeEventListener('pointerdown', onPointerDown);
@@ -802,6 +853,8 @@ export function IndustryRail({
       window.removeEventListener('pointercancel', onPointerUp);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       reducedMotion.removeEventListener('change', onMotionPreferenceChange);
+      window.removeEventListener('scroll', onViewportChange);
+      window.removeEventListener('resize', onViewportChange);
     };
   }, [itemCount, rtl]);
 

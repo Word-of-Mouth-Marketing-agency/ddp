@@ -24,13 +24,9 @@ const serviceImages = [
 const serviceCardOrder = [0, 1, 2, 3, 6, 7, 4, 5];
 const industryImages = [
   'auto',
-  'textiles',
-  'chemicals',
-  'construction',
   'electronics',
   'healthcare',
   'food',
-  'energy',
   'furniture',
 ];
 const partners = [
@@ -176,6 +172,26 @@ function Hero({ copy }: { copy: HomeCopy }) {
       aria-labelledby="hero-title"
       data-hero-root
     >
+      <div className="hero-routes" aria-hidden="true">
+        <svg className="hero-route hero-route-left" viewBox="0 0 240 126">
+          <path d="M-4 112C73 112 67 30 147 30h49" />
+          <path className="hero-route-accent" d="M-4 126C51 126 73 99 91 76" />
+          <circle cx="196" cy="30" r="4" />
+        </svg>
+        <svg className="hero-route hero-route-right" viewBox="0 0 240 126">
+          <path d="M244 15h-46c-65 0-60 73-119 73H54" />
+          <path
+            className="hero-route-accent"
+            d="M244 40h-37c-18 0-31 8-41 20"
+          />
+          <circle cx="54" cy="88" r="4" />
+        </svg>
+        <svg className="hero-route hero-route-lower" viewBox="0 0 252 134">
+          <path d="M-4 132h41c74 0 76-89 156-89" />
+          <circle className="hero-route-accent" cx="193" cy="43" r="4" />
+          <path d="M203 34h29v18h-29zM210 38v10m7-10v10m7-10v10" />
+        </svg>
+      </div>
       <div className="wrap hero-inner">
         <div className="hero-copy">
           <h1 id="hero-title" aria-label={copy.heroLines.join(' ')}>
@@ -217,7 +233,7 @@ function Hero({ copy }: { copy: HomeCopy }) {
           >
             <div className="hero-container-float">
               <Image
-                src="/assets/images/hero-container.webp"
+                src="/assets/images/hero-container-red-logo.webp"
                 alt=""
                 fill
                 sizes="(max-width: 767px) 100vw, (max-width: 1100px) 72vw, 700px"
@@ -261,12 +277,14 @@ function About({ copy }: { copy: HomeCopy }) {
         </div>
         <div className="about-artwork" aria-hidden="true">
           <div className="about-ship-entrance" data-about-ship>
-            <Image
-              src={`${images}about-container-ship.webp`}
-              alt=""
-              fill
-              sizes="(max-width: 899px) 100vw, 50vw"
-            />
+            <div className="about-ship-mirror">
+              <Image
+                src={`${images}about-cargo-ship-white-red.webp`}
+                alt=""
+                fill
+                sizes="(max-width: 899px) 100vw, 45vw"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -354,13 +372,54 @@ function Network({ copy }: { copy: HomeCopy }) {
             title={copy.networkTitle}
             description={copy.networkCopy}
           />
-          <TextLink href="#contact">{copy.nav[5]}</TextLink>
+          <a className="button button-red network-cta" href="#contact">
+            {copy.nav[4]}
+            <ArrowUpRight
+              className="ui-icon ui-icon-directional"
+              aria-hidden="true"
+              focusable="false"
+              size={18}
+              strokeWidth={1.8}
+            />
+          </a>
         </div>
         <figure className="network-figure">
           <NetworkGlobe ariaLabel={copy.networkGlobeLabel} />
         </figure>
       </div>
     </section>
+  );
+}
+
+function CrossedMarquee({ phrases }: { phrases: HomeCopy['marqueePhrases'] }) {
+  return (
+    <div className="crossed-marquee" aria-hidden="true">
+      {['back', 'front'].map((ribbon) => (
+        <div
+          className={`crossed-marquee-ribbon crossed-marquee-${ribbon}`}
+          dir="ltr"
+          key={ribbon}
+        >
+          <div className="crossed-marquee-track">
+            {[0, 1].map((group) => (
+              <div className="crossed-marquee-group" dir="auto" key={group}>
+                {[0, 1].flatMap((repeat) =>
+                  phrases.map((phrase) => (
+                    <span
+                      className="crossed-marquee-item"
+                      key={`${repeat}-${phrase}`}
+                    >
+                      <span>{phrase}</span>
+                      <span>✦</span>
+                    </span>
+                  )),
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -577,6 +636,7 @@ export function Homepage({ locale }: { locale: 'en' | 'ar' }) {
         <Services copy={copy} locale={locale} />
         <Network copy={copy} />
         <Industries copy={copy} rtl={locale === 'ar'} />
+        <CrossedMarquee phrases={copy.marqueePhrases} />
         <section className="section wrap editorial faq-section" id="faq">
           <div className="faq-copy">
             <Heading
@@ -588,7 +648,7 @@ export function Homepage({ locale }: { locale: 'en' | 'ar' }) {
           </div>
           <figure className="photo faq-visual" data-reveal>
             <Image
-              src={`${images}faq-container-ship.webp`}
+              src={`${images}questions.webp`}
               alt={copy.faqImageAlt}
               fill
               sizes="(max-width: 767px) 100vw, (max-width: 1100px) 42vw, 40vw"

@@ -66,36 +66,6 @@ function showStaticContent(root?: HTMLElement | null) {
 
 export function HomeMotion() {
   useEffect(() => {
-    const root = document.querySelector<HTMLElement>('.ddp-home');
-    const footer = root?.querySelector<HTMLElement>('.site-footer');
-    if (!root || !footer) return;
-
-    const syncFooterRevealAvailability = () => {
-      if (footer.getBoundingClientRect().height <= window.innerHeight) {
-        root.dataset.footerRevealEnabled = 'true';
-      } else {
-        delete root.dataset.footerRevealEnabled;
-      }
-    };
-
-    syncFooterRevealAvailability();
-    const footerResizeObserver =
-      typeof ResizeObserver === 'undefined'
-        ? null
-        : new ResizeObserver(syncFooterRevealAvailability);
-    footerResizeObserver?.observe(footer);
-    window.addEventListener('resize', syncFooterRevealAvailability, {
-      passive: true,
-    });
-
-    return () => {
-      footerResizeObserver?.disconnect();
-      window.removeEventListener('resize', syncFooterRevealAvailability);
-      delete root.dataset.footerRevealEnabled;
-    };
-  }, []);
-
-  useEffect(() => {
     let cancelled = false;
     let cleanup: (() => void) | undefined;
     void Promise.all([
@@ -337,18 +307,28 @@ export function HomeMotion() {
                 );
             }
 
+            const footerRevealMedia = gsap.matchMedia();
             if (ctaRouteSection) {
-              ScrollTrigger.create({
-                trigger: ctaRouteSection,
-                start: 'bottom bottom',
-                end: 'top top',
-                onToggle: (trigger) => {
-                  ctaRouteSection?.classList.toggle(
-                    'is-revealing-footer',
-                    trigger.isActive,
-                  );
+              footerRevealMedia.add(
+                '(min-width: 1441px) and (min-height: 901px) and (prefers-reduced-motion: no-preference)',
+                () => {
+                  const revealTrigger = ScrollTrigger.create({
+                    trigger: ctaRouteSection,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    onToggle: (trigger) => {
+                      ctaRouteSection?.classList.toggle(
+                        'is-revealing-footer',
+                        trigger.isActive,
+                      );
+                    },
+                  });
+                  return () => {
+                    revealTrigger.kill();
+                    ctaRouteSection?.classList.remove('is-revealing-footer');
+                  };
                 },
-              });
+              );
             }
 
             const hero = root.querySelector<HTMLElement>('[data-hero-root]');
@@ -601,9 +581,12 @@ export function HomeMotion() {
             if (aboutSection && aboutShip && aboutArtwork) {
               const rtl = document.documentElement.dir === 'rtl';
               const addShipEntrance = () => {
-                gsap.set(aboutShip, { xPercent: rtl ? 100 : -100 });
-                const shipTween = gsap.to(aboutShip, {
-                  xPercent: 0,
+                const fromPosition = rtl
+                  ? { x: () => aboutShip.getBoundingClientRect().width }
+                  : { xPercent: -100 };
+                const toPosition = rtl ? { x: 0 } : { xPercent: 0 };
+                const shipTween = gsap.fromTo(aboutShip, fromPosition, {
+                  ...toPosition,
                   duration: 1,
                   ease: 'none',
                   scrollTrigger: {
@@ -629,6 +612,7 @@ export function HomeMotion() {
               );
             }
             return () => {
+              footerRevealMedia.revert();
               aboutShipMotion.revert();
             };
           }, root);
