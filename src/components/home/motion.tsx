@@ -471,9 +471,9 @@ export function HomeMotion() {
                     duration: 1,
                     ease: 'none',
                     scrollTrigger: {
-                      trigger: aboutSection,
-                      start: 'top top',
-                      end: 'bottom bottom',
+                      trigger: aboutArtwork,
+                      start: 'top bottom',
+                      end: 'bottom top',
                       scrub: true,
                       invalidateOnRefresh: true,
                     },
