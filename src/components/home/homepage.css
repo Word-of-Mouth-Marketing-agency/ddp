@@ -1298,9 +1298,7 @@ html[dir='rtl'] .ship-card:hover .ship-card-arrow {
 }
 .footer-grid {
   display: grid;
-  grid-template-columns:
-    minmax(0, 1.5fr) minmax(0, 0.9fr) minmax(0, 1.05fr)
-    minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.9fr) minmax(0, 1.15fr);
   align-items: stretch;
   gap: clamp(30px, 4vw, 68px);
 }
@@ -1323,6 +1321,21 @@ html[dir='rtl'] .ship-card:hover .ship-card-arrow {
   padding: 0;
   font-style: normal;
   list-style: none;
+}
+.site-footer .footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-width: 0;
+  line-height: 1.55;
+}
+.footer-contact-item > svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  margin-block-start: 2px;
+  color: var(--color-brand-red);
+  stroke-width: 1.8;
 }
 .site-footer .footer-social {
   display: flex;
@@ -1391,7 +1404,12 @@ html[dir='rtl'] .ship-card:hover .ship-card-arrow {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding-block-start: 28px;
+  padding-block-start: 22px;
+}
+.footer-divider {
+  height: 1px;
+  margin-block-start: 34px;
+  background: #d52031;
 }
 .footer-legal-links {
   display: flex;

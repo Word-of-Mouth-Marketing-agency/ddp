@@ -1,6 +1,14 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
-import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Clock,
+  Mail,
+  MapPin,
+  Phone,
+  Plus,
+} from 'lucide-react';
 import { contactEmail, homeCopy, navigation, type HomeCopy } from './content';
 import { Header, QuoteDialog } from './controls';
 import { FooterScrollToTop } from './footer-controls';
@@ -598,27 +606,35 @@ function Footer({ copy }: { copy: HomeCopy }) {
             </ul>
           </div>
           <div className="footer-column" data-reveal>
-            <h2>{copy.footerServices}</h2>
-            <ul>
-              {copy.services.map(([title], index) => (
-                <li key={title}>
-                  <a href={`#service-${index}`}>{title}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="footer-column" data-reveal>
             <h2>{copy.footerContact}</h2>
             <address>
-              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
-              <a href="tel:+201000166284" dir="ltr">
+              <a
+                className="footer-contact-item"
+                href={`mailto:${contactEmail}`}
+              >
+                <Mail aria-hidden="true" />
+                <span dir="ltr">{contactEmail}</span>
+              </a>
+              <a
+                className="footer-contact-item"
+                href="tel:+201000166284"
+                dir="ltr"
+              >
+                <Phone aria-hidden="true" />
                 +20 100 016 6284
               </a>
-              <span>{copy.address}</span>
-              <span>{copy.footerHours}</span>
+              <span className="footer-contact-item">
+                <MapPin aria-hidden="true" />
+                <span>{copy.address}</span>
+              </span>
+              <span className="footer-contact-item">
+                <Clock aria-hidden="true" />
+                <span>{copy.footerHours}</span>
+              </span>
             </address>
           </div>
         </div>
+        <div className="footer-divider" aria-hidden="true" />
         <div className="footer-bottom">
           <small className="footer-copyright">
             © {new Date().getUTCFullYear()} {copy.rights}
