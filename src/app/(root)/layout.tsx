@@ -8,7 +8,45 @@ export const metadata: Metadata = {
   description:
     'DDP Egypt coordinates air, maritime and road freight, customs clearance and door-to-door delivery.',
   icons: {
-    icon: [{ url: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' }],
+    icon: [
+      {
+        url: '/assets/icons/ddp-icon-512-5270b3f.png',
+        type: 'image/png',
+        sizes: '512x512',
+      },
+      {
+        url: '/assets/icons/ddp-icon-192-5270b3f.png',
+        type: 'image/png',
+        sizes: '192x192',
+      },
+      {
+        url: '/assets/icons/ddp-favicon-48-5270b3f.png',
+        type: 'image/png',
+        sizes: '48x48',
+      },
+      {
+        url: '/assets/icons/ddp-favicon-32-5270b3f.png',
+        type: 'image/png',
+        sizes: '32x32',
+      },
+      {
+        url: '/assets/icons/ddp-favicon-16-5270b3f.png',
+        type: 'image/png',
+        sizes: '16x16',
+      },
+      {
+        url: '/favicon.ico',
+        type: 'image/x-icon',
+        sizes: '16x16 32x32 48x48',
+      },
+    ],
+    apple: [
+      {
+        url: '/assets/icons/ddp-apple-touch-180-5270b3f.png',
+        type: 'image/png',
+        sizes: '180x180',
+      },
+    ],
   },
   alternates: {
     canonical: 'https://ddpegypt.com/',

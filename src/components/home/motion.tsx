@@ -62,6 +62,12 @@ function showStaticContent(root?: HTMLElement | null) {
       element.dataset.revealed = 'true';
       clearMotionStyles(element);
     });
+  scope
+    .querySelectorAll<HTMLElement>('[data-network-stat-value]')
+    .forEach((element) => {
+      element.textContent =
+        element.dataset.networkStatValue ?? element.textContent;
+    });
 }
 
 export function HomeMotion() {
@@ -206,9 +212,7 @@ export function HomeMotion() {
           window.addEventListener('resize', scheduleRefresh, { passive: true });
           void document.fonts.ready.then(scheduleRefresh);
 
-          let removeHeroPointerListeners: (() => void) | undefined;
-          let removeHeroFloatObserver: (() => void) | undefined;
-          let ctaRouteSection: HTMLElement | null = null;
+          let finalCtaSection: HTMLElement | null = null;
           const context = gsap.context(() => {
             const revealTargets = gsap.utils
               .toArray<HTMLElement>('[data-reveal]')
@@ -261,63 +265,55 @@ export function HomeMotion() {
               });
             };
 
-            ctaRouteSection = root.querySelector<HTMLElement>('.final-cta');
-            const ctaRoutePaths = ctaRouteSection
-              ? gsap.utils.toArray<SVGPathElement>(
-                  '[data-cta-route-path]',
-                  ctaRouteSection,
+            const networkStats = root.querySelector<HTMLElement>(
+              '[data-network-stats]',
+            );
+            const networkCounters = networkStats
+              ? gsap.utils.toArray<HTMLElement>(
+                  '[data-network-stat-value]',
+                  networkStats,
                 )
               : [];
-            const ctaRouteMarkers = ctaRouteSection
-              ? gsap.utils.toArray<SVGElement>(
-                  '[data-cta-route-marker]',
-                  ctaRouteSection,
-                )
-              : [];
-            if (ctaRouteSection && ctaRoutePaths.length > 0) {
-              gsap.set(ctaRoutePaths, {
-                strokeDasharray: 1,
-                strokeDashoffset: 1,
+            if (networkStats && networkCounters.length > 0) {
+              ScrollTrigger.create({
+                trigger: networkStats,
+                start: 'top bottom',
+                once: true,
+                onEnter: () => {
+                  networkCounters.forEach((element) => {
+                    const target = Number(element.dataset.networkStatValue);
+                    if (!Number.isFinite(target)) return;
+
+                    const count = { value: 0 };
+                    element.textContent = '0';
+                    gsap.to(count, {
+                      value: target,
+                      duration: 1.8,
+                      ease: 'power2.out',
+                      onUpdate: () => {
+                        element.textContent = String(Math.round(count.value));
+                      },
+                      onComplete: () => {
+                        element.textContent = String(target);
+                      },
+                    });
+                  });
+                },
               });
-              gsap.set(ctaRouteMarkers, { autoAlpha: 0 });
-              ctaRouteSection.dataset.routeMotionReady = 'true';
-              gsap
-                .timeline({
-                  scrollTrigger: {
-                    trigger: ctaRouteSection,
-                    start: 'top 84%',
-                    once: true,
-                  },
-                })
-                .to(ctaRoutePaths, {
-                  strokeDashoffset: 0,
-                  duration: 1.25,
-                  ease: 'power2.out',
-                  stagger: 0.14,
-                })
-                .to(
-                  ctaRouteMarkers,
-                  {
-                    autoAlpha: 1,
-                    duration: 0.45,
-                    ease: 'power1.out',
-                    stagger: 0.08,
-                  },
-                  0.28,
-                );
             }
 
+            finalCtaSection = root.querySelector<HTMLElement>('.final-cta');
             const footerRevealMedia = gsap.matchMedia();
-            if (ctaRouteSection) {
+            if (finalCtaSection) {
               footerRevealMedia.add(
                 '(min-width: 1441px) and (min-height: 901px) and (prefers-reduced-motion: no-preference)',
                 () => {
                   const revealTrigger = ScrollTrigger.create({
-                    trigger: ctaRouteSection,
+                    trigger: finalCtaSection,
                     start: 'top bottom',
                     end: 'bottom top',
                     onToggle: (trigger) => {
-                      ctaRouteSection?.classList.toggle(
+                      finalCtaSection?.classList.toggle(
                         'is-revealing-footer',
                         trigger.isActive,
                       );
@@ -325,7 +321,7 @@ export function HomeMotion() {
                   });
                   return () => {
                     revealTrigger.kill();
-                    ctaRouteSection?.classList.remove('is-revealing-footer');
+                    finalCtaSection?.classList.remove('is-revealing-footer');
                   };
                 },
               );
@@ -336,110 +332,19 @@ export function HomeMotion() {
               '[data-hero-description]',
             );
             const heroActions = gsap.utils.toArray<HTMLElement>(
-              '[data-hero-animated]:not([data-hero-line]):not([data-hero-description]):not([data-hero-container])',
+              '[data-hero-animated]:not([data-hero-line]):not([data-hero-description])',
               hero,
-            );
-            const heroContainer = hero?.querySelector<HTMLElement>(
-              '[data-hero-container]',
-            );
-            const heroFloater = hero?.querySelector<HTMLElement>(
-              '.hero-container-float',
-            );
-            const heroParallax = hero?.querySelector<HTMLElement>(
-              '[data-hero-parallax]',
             );
             const shouldAnimateHeroEntrance = Boolean(
               window.scrollY < 100 &&
               !window.location.hash &&
               heroTargets.length,
             );
-            let heroEntranceComplete = !shouldAnimateHeroEntrance;
-            const heroBounds = hero?.getBoundingClientRect();
-            let heroIsVisible = Boolean(
-              heroBounds &&
-              heroBounds.bottom > 0 &&
-              heroBounds.top < window.innerHeight,
-            );
-            let floatingMotion: gsap.core.Tween | null = null;
-
-            if (heroContainer && shouldAnimateHeroEntrance) {
-              gsap.set(heroContainer, {
-                transformOrigin: '50% 55%',
-                rotation: 2.5,
-                scale: 0.96,
-              });
-            }
-
-            if (heroFloater) {
-              floatingMotion = gsap.to(heroFloater, {
-                y: -40,
-                rotation: 0.45,
-                duration: 2.25,
-                ease: 'sine.inOut',
-                repeat: -1,
-                yoyo: true,
-                paused: true,
-              });
-            }
-
-            const syncHeroFloatingMotion = () => {
-              if (!floatingMotion) return;
-              const shouldFloat =
-                heroEntranceComplete &&
-                heroIsVisible &&
-                document.visibilityState === 'visible';
-              if (shouldFloat && floatingMotion.paused()) {
-                floatingMotion.resume();
-              } else if (!shouldFloat && !floatingMotion.paused()) {
-                floatingMotion.pause();
-              }
-            };
-
-            if (hero && floatingMotion) {
-              let observer: IntersectionObserver | undefined;
-              const updateHeroVisibility = () => {
-                const bounds = hero.getBoundingClientRect();
-                heroIsVisible =
-                  bounds.bottom > 0 && bounds.top < window.innerHeight;
-                syncHeroFloatingMotion();
-              };
-              const handleDocumentVisibility = () => syncHeroFloatingMotion();
-
-              if (typeof IntersectionObserver === 'function') {
-                observer = new IntersectionObserver(([entry]) => {
-                  heroIsVisible = entry.isIntersecting;
-                  syncHeroFloatingMotion();
-                });
-                observer.observe(hero);
-              } else {
-                window.addEventListener('scroll', updateHeroVisibility, {
-                  passive: true,
-                });
-                window.addEventListener('resize', updateHeroVisibility, {
-                  passive: true,
-                });
-              }
-              document.addEventListener(
-                'visibilitychange',
-                handleDocumentVisibility,
-              );
-              removeHeroFloatObserver = () => {
-                observer?.disconnect();
-                window.removeEventListener('scroll', updateHeroVisibility);
-                window.removeEventListener('resize', updateHeroVisibility);
-                document.removeEventListener(
-                  'visibilitychange',
-                  handleDocumentVisibility,
-                );
-              };
-            }
 
             if (shouldAnimateHeroEntrance) {
               const entrance = gsap.timeline({
                 onComplete: () => {
                   reveal(heroTargets);
-                  heroEntranceComplete = true;
-                  syncHeroFloatingMotion();
                 },
               });
               entrance.to(
@@ -477,80 +382,8 @@ export function HomeMotion() {
                 },
                 1.08,
               );
-              if (heroContainer) {
-                entrance.to(
-                  heroContainer,
-                  {
-                    autoAlpha: 1,
-                    y: 0,
-                    rotation: 0,
-                    scale: 1,
-                    duration: 1.35,
-                    ease: 'power3.out',
-                  },
-                  1.42,
-                );
-              }
-
-              if (
-                hero &&
-                heroParallax &&
-                matchMedia('(min-width: 1024px) and (pointer: fine)').matches
-              ) {
-                const moveX = gsap.quickTo(heroParallax, 'x', {
-                  duration: 1,
-                  ease: 'power3.out',
-                });
-                const moveY = gsap.quickTo(heroParallax, 'y', {
-                  duration: 1,
-                  ease: 'power3.out',
-                });
-                const moveTilt = gsap.quickTo(heroParallax, 'rotationY', {
-                  duration: 1,
-                  ease: 'power3.out',
-                });
-                const handlePointerMove = (event: PointerEvent) => {
-                  const rect = hero.getBoundingClientRect();
-                  const x = Math.max(
-                    -1,
-                    Math.min(
-                      1,
-                      (event.clientX - (rect.left + rect.width / 2)) /
-                        (rect.width / 2),
-                    ),
-                  );
-                  const y = Math.max(
-                    -1,
-                    Math.min(
-                      1,
-                      (event.clientY - (rect.top + rect.height / 2)) /
-                        (rect.height / 2),
-                    ),
-                  );
-                  moveX(x * 12);
-                  moveY(y * 7);
-                  moveTilt(x * 1.1);
-                };
-                const resetPointer = () => {
-                  moveX(0);
-                  moveY(0);
-                  moveTilt(0);
-                };
-                hero.addEventListener('pointermove', handlePointerMove, {
-                  passive: true,
-                });
-                hero.addEventListener('pointerleave', resetPointer, {
-                  passive: true,
-                });
-                removeHeroPointerListeners = () => {
-                  hero.removeEventListener('pointermove', handlePointerMove);
-                  hero.removeEventListener('pointerleave', resetPointer);
-                };
-              }
             } else {
               reveal(heroTargets);
-              heroEntranceComplete = true;
-              syncHeroFloatingMotion();
             }
 
             revealTargets.forEach((element) => {
@@ -572,48 +405,97 @@ export function HomeMotion() {
               });
             });
 
-            const aboutShipMotion = gsap.matchMedia();
+            const aboutAircraftMotion = gsap.matchMedia();
             const aboutSection = root.querySelector<HTMLElement>('#about');
-            const aboutShip =
-              aboutSection?.querySelector<HTMLElement>('[data-about-ship]');
+            const aboutAircraft = aboutSection?.querySelector<HTMLElement>(
+              '[data-about-aircraft]',
+            );
             const aboutArtwork =
               aboutSection?.querySelector<HTMLElement>('.about-artwork');
-            if (aboutSection && aboutShip && aboutArtwork) {
-              const rtl = document.documentElement.dir === 'rtl';
-              const addShipEntrance = () => {
-                const fromPosition = rtl
-                  ? { x: () => aboutShip.getBoundingClientRect().width }
-                  : { xPercent: -100 };
-                const toPosition = rtl ? { x: 0 } : { xPercent: 0 };
-                const shipTween = gsap.fromTo(aboutShip, fromPosition, {
-                  ...toPosition,
-                  duration: 1,
-                  ease: 'none',
-                  scrollTrigger: {
-                    trigger: aboutSection,
-                    start: 'top bottom',
-                    end: 'bottom bottom',
-                    scrub: 2,
-                    invalidateOnRefresh: true,
+            if (aboutSection && aboutAircraft && aboutArtwork) {
+              const getAircraftMetrics = () => {
+                const runwayHeight = aboutArtwork.clientHeight;
+                const aircraftHeight = aboutAircraft.clientHeight;
+                const aircraftWidth = aboutAircraft.clientWidth;
+                const image =
+                  aboutAircraft.querySelector<HTMLImageElement>('img');
+                const imageHeightRatio =
+                  image?.naturalWidth && image.naturalHeight
+                    ? image.naturalHeight / image.naturalWidth
+                    : 1216 / 1294;
+                const imageHeight = Math.min(
+                  aircraftHeight,
+                  aircraftWidth * imageHeightRatio,
+                );
+                return {
+                  imageHeight,
+                  imageTopInset: (aircraftHeight - imageHeight) / 2,
+                  aircraftTopInset: aboutAircraft.offsetTop,
+                  runwayHeight,
+                };
+              };
+              const getAircraftStartY = () => {
+                const {
+                  aircraftTopInset,
+                  imageHeight,
+                  imageTopInset,
+                  runwayHeight,
+                } = getAircraftMetrics();
+                return (
+                  runwayHeight -
+                  imageHeight * 0.22 -
+                  aircraftTopInset -
+                  imageTopInset
+                );
+              };
+              const getAircraftEndY = () => {
+                const {
+                  aircraftTopInset,
+                  imageHeight,
+                  imageTopInset,
+                  runwayHeight,
+                } = getAircraftMetrics();
+                return (
+                  -aircraftTopInset -
+                  imageTopInset -
+                  imageHeight -
+                  runwayHeight * 0.05
+                );
+              };
+              const addAircraftTakeoff = () => {
+                const aircraftTween = gsap.fromTo(
+                  aboutAircraft,
+                  { y: getAircraftStartY },
+                  {
+                    y: getAircraftEndY,
+                    duration: 1,
+                    ease: 'none',
+                    scrollTrigger: {
+                      trigger: aboutArtwork,
+                      start: 'top bottom',
+                      end: 'bottom top',
+                      scrub: 2,
+                      invalidateOnRefresh: true,
+                    },
                   },
-                });
-                aboutShip.dataset.aboutShipReady = 'true';
+                );
+                aboutAircraft.dataset.aboutAircraftReady = 'true';
 
                 return () => {
-                  shipTween.scrollTrigger?.kill();
-                  shipTween.kill();
-                  delete aboutShip.dataset.aboutShipReady;
+                  aircraftTween.scrollTrigger?.kill();
+                  aircraftTween.kill();
+                  delete aboutAircraft.dataset.aboutAircraftReady;
                 };
               };
 
-              aboutShipMotion.add(
+              aboutAircraftMotion.add(
                 '(prefers-reduced-motion: no-preference)',
-                addShipEntrance,
+                addAircraftTakeoff,
               );
             }
             return () => {
               footerRevealMedia.revert();
-              aboutShipMotion.revert();
+              aboutAircraftMotion.revert();
             };
           }, root);
 
@@ -621,15 +503,12 @@ export function HomeMotion() {
           return () => {
             active = false;
             if (refreshFrame) cancelAnimationFrame(refreshFrame);
-            removeHeroPointerListeners?.();
-            removeHeroFloatObserver?.();
             document.removeEventListener('load', refreshForImage, true);
             document.removeEventListener('error', refreshForImage, true);
             window.removeEventListener('resize', scheduleRefresh);
             if (lenisScrollToTop === scrollToTop) lenisScrollToTop = null;
             context.revert();
-            ctaRouteSection?.removeAttribute('data-route-motion-ready');
-            ctaRouteSection?.classList.remove('is-revealing-footer');
+            finalCtaSection?.classList.remove('is-revealing-footer');
             partnerTrack?.style.removeProperty('transform');
             unsubscribeLenis();
             gsap.ticker.remove(tick);

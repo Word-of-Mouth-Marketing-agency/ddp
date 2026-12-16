@@ -2,12 +2,12 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
 import { contactEmail, homeCopy, navigation, type HomeCopy } from './content';
-import { Header, IndustryRail, QuoteDialog } from './controls';
+import { Header, QuoteDialog } from './controls';
 import { FooterScrollToTop } from './footer-controls';
 import { DecorativeCursor } from './decorative-cursor';
+import { HeroVideo } from './hero-video';
 import { Brand, QuoteLink } from './links';
 import { HomeMotion } from './motion';
-import { NetworkGlobe } from './network-globe';
 import './homepage.css';
 
 const images = '/assets/images/';
@@ -22,106 +22,126 @@ const serviceImages = [
   'services/military-shipping',
 ];
 const serviceCardOrder = [0, 1, 2, 3, 6, 7, 4, 5];
-const industryImages = [
-  'auto',
-  'electronics',
-  'healthcare',
-  'food',
-  'furniture',
-];
+const shippedProductImages = [
+  { asset: 'herb-bowl.png', tone: 'herbs' },
+  { asset: 'construction-materials.png', tone: 'construction' },
+  { asset: 'military-supplies.png', tone: 'military' },
+  { asset: 'fresh-food.png', tone: 'food' },
+] as const;
 const partners = [
   {
-    name: 'Stylized A logo',
-    asset: 'dynamic-a-swoosh.webp',
-    width: 1335,
-    height: 1178,
-    size: 'standard',
-  },
-  {
-    name: 'SEKEM',
-    asset: 'sekem.webp',
-    width: 2172,
-    height: 724,
-    size: 'standard',
-  },
-  {
     name: 'Global Logistics Alliance',
-    asset: 'global-logistics-alliance.webp',
-    width: 2172,
-    height: 724,
-    size: 'standard',
+    asset: 'gla-global-logistics-alliance.webp',
+    width: 960,
+    height: 354,
+    scale: 'wide',
+  },
+  {
+    name: 'Ideal Standard',
+    asset: 'ideal-standard-interlocking-rings.webp',
+    width: 960,
+    height: 480,
+    scale: 'medium',
+  },
+  {
+    name: 'Egy Herbal Organic House',
+    asset: 'egy-herbal-organic-house.webp',
+    width: 960,
+    height: 334,
+    scale: 'wide',
   },
   {
     name: 'Al-Babtain Power & Telecom',
     asset: 'al-babtain-power-telecom.webp',
-    width: 1774,
-    height: 887,
-    size: 'standard',
-  },
-  {
-    name: 'IFFCO',
-    asset: 'iffco.webp',
-    width: 1774,
-    height: 887,
-    size: 'medium',
-  },
-  {
-    name: 'JCTRANS',
-    asset: 'jctrans.webp',
-    width: 1774,
-    height: 887,
-    size: 'large',
-  },
-  {
-    name: 'Ideal Standard',
-    asset: 'ideal-standard.webp',
-    width: 1774,
-    height: 887,
-    size: 'standard',
+    width: 960,
+    height: 580,
+    scale: 'medium',
   },
   {
     name: 'Security Cargo Network',
-    asset: 'security-cargo-network.webp',
-    width: 1774,
-    height: 887,
-    size: 'medium',
+    asset: 'scn-security-cargo-network.webp',
+    width: 960,
+    height: 356,
+    scale: 'wide',
+  },
+  {
+    name: 'Egyptian Armed Forces',
+    asset: 'egyptian-armed-forces-emblem.webp',
+    width: 948,
+    height: 960,
+    scale: 'standard',
+  },
+  {
+    name: 'Arab Organization for Industrialization',
+    asset: 'aoi-arabic-industrialization.webp',
+    width: 960,
+    height: 824,
+    scale: 'standard',
   },
   {
     name: 'Riyadh Ceramics',
-    asset: 'riyadh-ceramics.webp',
-    width: 1774,
-    height: 887,
-    size: 'standard',
+    asset: 'riyadh-ceramics-emblem-wordmark.webp',
+    width: 960,
+    height: 882,
+    scale: 'standard',
   },
   {
-    name: 'SPREA MISR',
-    asset: 'sprea-misr.webp',
-    width: 1774,
-    height: 887,
-    size: 'standard',
-  },
-  {
-    name: 'WorldRing',
-    asset: 'worldring.webp',
-    width: 1774,
-    height: 887,
-    size: 'standard',
-  },
-  {
-    name: 'EgyHerbal Organic',
-    asset: 'egyherbal.webp',
-    width: 2172,
-    height: 724,
-    size: 'standard',
+    name: 'Arab International Companies',
+    asset: 'arab-international-companies-emblem.webp',
+    width: 950,
+    height: 960,
+    scale: 'standard',
   },
   {
     name: 'Sphinx Glass',
-    asset: 'sphinx-glass.webp',
-    width: 1426,
-    height: 1103,
-    size: 'standard',
+    asset: 'sphinx-glass-logo.webp',
+    width: 960,
+    height: 746,
+    scale: 'standard',
   },
-];
+  {
+    name: 'SPREA MISR',
+    asset: 'sprea-misr-pyramid-globe.webp',
+    width: 960,
+    height: 600,
+    scale: 'medium',
+  },
+  {
+    name: 'WorldRing Real Estate',
+    asset: 'worldring-real-estate.webp',
+    width: 960,
+    height: 538,
+    scale: 'medium',
+  },
+  {
+    name: 'IFFCO',
+    asset: 'iffco-future-slogan.webp',
+    width: 960,
+    height: 330,
+    scale: 'wide',
+  },
+  {
+    name: 'Gold Swoosh Letter A',
+    asset: 'gold-swoosh-letter-a.webp',
+    width: 960,
+    height: 814,
+    scale: 'standard',
+  },
+  {
+    name: 'SEKEM',
+    asset: 'sekem-red-wordmark.webp',
+    width: 960,
+    height: 316,
+    scale: 'wide',
+  },
+  {
+    name: 'JCTRANS Global Transport',
+    asset: 'jctrans-global-transport.webp',
+    width: 960,
+    height: 438,
+    scale: 'medium',
+  },
+] as const;
 
 function Photo({ name, sizes }: { name: string; sizes: string }) {
   return <Image src={`${images}${name}.webp`} alt="" fill sizes={sizes} />;
@@ -172,28 +192,10 @@ function Hero({ copy }: { copy: HomeCopy }) {
       aria-labelledby="hero-title"
       data-hero-root
     >
-      <div className="hero-routes" aria-hidden="true">
-        <svg className="hero-route hero-route-left" viewBox="0 0 240 126">
-          <path d="M-4 112C73 112 67 30 147 30h49" />
-          <path className="hero-route-accent" d="M-4 126C51 126 73 99 91 76" />
-          <circle cx="196" cy="30" r="4" />
-        </svg>
-        <svg className="hero-route hero-route-right" viewBox="0 0 240 126">
-          <path d="M244 15h-46c-65 0-60 73-119 73H54" />
-          <path
-            className="hero-route-accent"
-            d="M244 40h-37c-18 0-31 8-41 20"
-          />
-          <circle cx="54" cy="88" r="4" />
-        </svg>
-        <svg className="hero-route hero-route-lower" viewBox="0 0 252 134">
-          <path d="M-4 132h41c74 0 76-89 156-89" />
-          <circle className="hero-route-accent" cx="193" cy="43" r="4" />
-          <path d="M203 34h29v18h-29zM210 38v10m7-10v10m7-10v10" />
-        </svg>
-      </div>
+      <HeroVideo />
       <div className="wrap hero-inner">
         <div className="hero-copy">
+          <p className="eyebrow hero-eyebrow">{copy.heroEyebrow}</p>
           <h1 id="hero-title" aria-label={copy.heroLines.join(' ')}>
             {copy.heroLines.map((line, index) => (
               <span className="hero-mask" key={line}>
@@ -216,31 +218,11 @@ function Hero({ copy }: { copy: HomeCopy }) {
           </p>
           <div className="hero-actions">
             <span className="hero-action" data-hero-animated="true">
-              <QuoteLink>{copy.quote}</QuoteLink>
+              <QuoteLink>{copy.heroQuote}</QuoteLink>
             </span>
             <span className="hero-action" data-hero-animated="true">
               <TextLink href="#services">{copy.explore}</TextLink>
             </span>
-          </div>
-        </div>
-      </div>
-      <div className="hero-container-stage" aria-hidden="true">
-        <div className="hero-container-parallax" data-hero-parallax>
-          <div
-            className="hero-container-entrance"
-            data-hero-container
-            data-hero-animated="true"
-          >
-            <div className="hero-container-float">
-              <Image
-                src="/assets/images/hero-container-red-logo.webp"
-                alt=""
-                fill
-                sizes="(max-width: 767px) 100vw, (max-width: 1100px) 72vw, 700px"
-                preload
-                data-hero-art
-              />
-            </div>
           </div>
         </div>
       </div>
@@ -253,13 +235,22 @@ function About({ copy }: { copy: HomeCopy }) {
     <section id="about" className="section about" aria-labelledby="about-title">
       <div className="wrap about-inner">
         <div className="about-copy" data-reveal-group>
+          <p className="eyebrow about-eyebrow" data-reveal>
+            {copy.aboutEyebrow}
+          </p>
           <h2 className="about-title" id="about-title" data-reveal>
             <span>{copy.aboutTitleBefore}</span>{' '}
             <span className="about-title-accent">{copy.aboutTitleAccent}</span>
           </h2>
-          <p className="body-copy about-copy-text" data-reveal>
-            {copy.aboutCopy}
-          </p>
+          {copy.aboutCopy.map((paragraph) => (
+            <p
+              className="body-copy about-copy-text"
+              data-reveal
+              key={paragraph}
+            >
+              {paragraph}
+            </p>
+          ))}
           <a
             className="button button-red about-cta"
             href="#services"
@@ -276,15 +267,13 @@ function About({ copy }: { copy: HomeCopy }) {
           </a>
         </div>
         <div className="about-artwork" aria-hidden="true">
-          <div className="about-ship-entrance" data-about-ship>
-            <div className="about-ship-mirror">
-              <Image
-                src={`${images}about-cargo-ship-white-red.webp`}
-                alt=""
-                fill
-                sizes="(max-width: 899px) 100vw, 45vw"
-              />
-            </div>
+          <div className="about-aircraft-entrance" data-about-aircraft>
+            <Image
+              src={`${images}about-passenger-jet-top-down.webp`}
+              alt=""
+              fill
+              sizes="(max-width: 899px) 100vw, 45vw"
+            />
           </div>
         </div>
       </div>
@@ -372,19 +361,36 @@ function Network({ copy }: { copy: HomeCopy }) {
             title={copy.networkTitle}
             description={copy.networkCopy}
           />
-          <a className="button button-red network-cta" href="#contact">
-            {copy.nav[4]}
-            <ArrowUpRight
-              className="ui-icon ui-icon-directional"
-              aria-hidden="true"
-              focusable="false"
-              size={18}
-              strokeWidth={1.8}
-            />
-          </a>
+          <dl className="network-stats" data-network-stats>
+            {copy.networkStats.map((stat) => (
+              <div className="network-stat" key={stat.label}>
+                <dt>{stat.label}</dt>
+                <dd>
+                  {stat.prefix && (
+                    <span className="network-stat-accent">{stat.prefix}</span>
+                  )}
+                  <span
+                    data-network-stat-value={stat.value}
+                    data-network-stat-prefix={stat.prefix}
+                  >
+                    0
+                  </span>
+                  {stat.suffix && (
+                    <span className="network-stat-accent">{stat.suffix}</span>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <figure className="network-figure">
-          <NetworkGlobe ariaLabel={copy.networkGlobeLabel} />
+        <figure className="network-figure network-map" data-reveal>
+          <Image
+            src={`${images}global-network-map.webp`}
+            alt={copy.networkMapLabel}
+            fill
+            sizes="(max-width: 767px) 100vw, 48vw"
+            unoptimized
+          />
         </figure>
       </div>
     </section>
@@ -423,42 +429,45 @@ function CrossedMarquee({ phrases }: { phrases: HomeCopy['marqueePhrases'] }) {
   );
 }
 
-function Industries({ copy, rtl }: { copy: HomeCopy; rtl: boolean }) {
-  const { industryTag, previous, next } = copy;
+function Industries({ copy }: { copy: HomeCopy }) {
   return (
     <section id="industries" className="section industries">
       <div className="wrap industries-inner">
         <div className="industries-heading">
-          <Heading
-            label={copy.industryTag}
-            title={copy.industryTitle}
-            description={copy.industryIntro}
-          />
+          <Heading label={copy.industryTag} title={copy.industryTitle} />
         </div>
-        <IndustryRail
-          copy={{ industryTag, previous, next }}
-          rtl={rtl}
-          itemCount={copy.industries.length}
-        >
-          {[0, 1, 2].flatMap((group) =>
-            copy.industries.map((title, index) => (
+        <ul className="ship-grid">
+          {copy.industries.map((title, index) => {
+            const product = shippedProductImages[index];
+            if (!product) return null;
+            return (
               <li
-                key={`${group}-${title}`}
-                data-industry-group={group}
-                data-industry-index={index}
-                aria-hidden={group !== 0}
+                className={`ship-card ship-card--${product.tone}`}
+                key={title}
               >
-                <div className="photo">
-                  <Photo
-                    name={industryImages[index]}
-                    sizes="(max-width: 767px) 70vw, (max-width: 1199px) 36vw, 22vw"
-                  />
+                <div className="ship-card-copy">
+                  <h3>{title}</h3>
+                  <p className="ship-card-prompt">
+                    <span>{copy.industryLearnMore}</span>
+                    <ArrowUpRight
+                      className="ship-card-arrow"
+                      aria-hidden="true"
+                      focusable="false"
+                    />
+                  </p>
                 </div>
-                <h3>{title}</h3>
+                <Image
+                  className="ship-card-product"
+                  src={`${images}industries/${product.asset}`}
+                  alt={title}
+                  width={1536}
+                  height={1024}
+                  sizes="(max-width: 680px) 92vw, (max-width: 1023px) 44vw, 42vw"
+                />
               </li>
-            )),
-          )}
-        </IndustryRail>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
@@ -501,15 +510,15 @@ function PartnerLogoGroup({ duplicate = false }: { duplicate?: boolean }) {
       dir="ltr"
       aria-hidden={duplicate || undefined}
     >
-      {partners.map((partner) => (
+      {partners.map((partner, index) => (
         <li key={partner.name}>
           <Image
             src={`${images}partners/${partner.asset}`}
             width={partner.width}
             height={partner.height}
-            sizes="(max-width: 767px) 32vw, 190px"
-            loading={duplicate ? 'lazy' : 'eager'}
-            className={`partner-logo partner-logo--${partner.size}`}
+            sizes="(max-width: 767px) 88px, 120px"
+            loading={duplicate || index >= 5 ? 'lazy' : 'eager'}
+            className={`partner-logo partner-logo--${partner.scale}`}
             alt={duplicate ? '' : partner.name}
           />
         </li>
@@ -553,12 +562,33 @@ function Footer({ copy }: { copy: HomeCopy }) {
               <Brand />
             </a>
             <p>{copy.footerLine}</p>
-            <small className="footer-copyright">
-              © {new Date().getUTCFullYear()} {copy.rights}
-            </small>
+            <ul className="footer-social" aria-label={copy.footerSocial}>
+              <li>
+                <a
+                  className="footer-social-link"
+                  href="https://www.linkedin.com/company/ddp-egypt"
+                  aria-label={copy.footerLinkedIn}
+                >
+                  <svg
+                    className="footer-social-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <circle cx="4" cy="4" r="2" />
+                    <path d="M2 9h4v13H2zM10 9h4v2c.8-1.4 2-2.2 4-2.2 3 0 4 2 4 5V22h-4v-7.5c0-1.8-.5-2.8-2-2.8s-2 1.2-2 3V22h-4z" />
+                  </svg>
+                </a>
+              </li>
+            </ul>
           </div>
           <div className="footer-column" data-reveal>
-            <h2>{copy.footerExplore}</h2>
+            <h2>{copy.footerQuickLinks}</h2>
             <ul>
               {navigation.map((href, index) => (
                 <li key={href}>
@@ -585,18 +615,21 @@ function Footer({ copy }: { copy: HomeCopy }) {
                 +20 100 016 6284
               </a>
               <span>{copy.address}</span>
+              <span>{copy.footerHours}</span>
             </address>
-            <a
-              className="text-link"
-              href="https://www.linkedin.com/company/ddp-egypt"
-            >
-              LinkedIn{' '}
-              <ArrowUpRight
-                className="ui-icon ui-icon-directional"
-                aria-hidden="true"
-                focusable="false"
-              />
-            </a>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <small className="footer-copyright">
+            © {new Date().getUTCFullYear()} {copy.rights}
+          </small>
+          <div
+            className="footer-legal-links"
+            role="group"
+            aria-label={copy.footerLegalLabel}
+          >
+            <button type="button">{copy.privacyPolicy}</button>
+            <button type="button">{copy.termsAndConditions}</button>
           </div>
         </div>
       </div>
@@ -635,7 +668,7 @@ export function Homepage({ locale }: { locale: 'en' | 'ar' }) {
         <About copy={copy} />
         <Services copy={copy} locale={locale} />
         <Network copy={copy} />
-        <Industries copy={copy} rtl={locale === 'ar'} />
+        <Industries copy={copy} />
         <CrossedMarquee phrases={copy.marqueePhrases} />
         <section className="section wrap editorial faq-section" id="faq">
           <div className="faq-copy">
@@ -656,74 +689,6 @@ export function Homepage({ locale }: { locale: 'en' | 'ar' }) {
           </figure>
         </section>
         <section className="final-cta" aria-labelledby="final-cta-title">
-          <svg
-            className="final-cta-route final-cta-route--upper"
-            viewBox="0 0 280 118"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path
-              d="M 274 16 C 226 12 211 59 165 57 S 80 34 15 101"
-              pathLength="1"
-              data-cta-route-path
-            />
-            <circle
-              className="final-cta-route-node"
-              cx="274"
-              cy="16"
-              r="5"
-              data-cta-route-marker
-            />
-            <circle
-              className="final-cta-route-node final-cta-route-node--red"
-              cx="15"
-              cy="101"
-              r="5"
-              data-cta-route-marker
-            />
-            <rect
-              className="final-cta-route-waypoint"
-              x="159"
-              y="51"
-              width="10"
-              height="10"
-              transform="rotate(45 164 56)"
-            />
-          </svg>
-          <svg
-            className="final-cta-route final-cta-route--lower"
-            viewBox="0 0 290 150"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path
-              d="M 11 132 C 69 128 64 78 126 80 S 216 121 281 31"
-              pathLength="1"
-              data-cta-route-path
-            />
-            <circle
-              className="final-cta-route-node final-cta-route-node--red"
-              cx="11"
-              cy="132"
-              r="5"
-              data-cta-route-marker
-            />
-            <circle
-              className="final-cta-route-node"
-              cx="281"
-              cy="31"
-              r="5"
-              data-cta-route-marker
-            />
-            <rect
-              className="final-cta-route-waypoint"
-              x="121"
-              y="75"
-              width="10"
-              height="10"
-              transform="rotate(45 126 80)"
-            />
-          </svg>
           <div className="wrap final-cta-content" data-reveal-group>
             <h2 id="final-cta-title" data-reveal>
               {copy.ctaTitleBefore}
@@ -732,8 +697,11 @@ export function Homepage({ locale }: { locale: 'en' | 'ar' }) {
               </span>
               {copy.ctaTitleAfter}
             </h2>
+            <p className="final-cta-description" data-reveal>
+              {copy.ctaDescription}
+            </p>
             <div className="final-cta-actions">
-              <QuoteLink reveal>{copy.quote}</QuoteLink>
+              <QuoteLink reveal>{copy.ctaQuote}</QuoteLink>
               <a
                 className="button final-cta-contact"
                 href="#contact"
