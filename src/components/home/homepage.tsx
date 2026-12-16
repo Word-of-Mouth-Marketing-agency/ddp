@@ -24,8 +24,8 @@ const serviceImages = [
 const serviceCardOrder = [0, 1, 2, 3, 6, 7, 4, 5];
 const shippedProductImages = [
   { asset: 'herb-bowl.png', tone: 'herbs' },
-  { asset: 'construction-materials.png', tone: 'construction' },
-  { asset: 'military-supplies.png', tone: 'military' },
+  { asset: 'construction-materials.webp', tone: 'construction' },
+  { asset: 'military-supplies.webp', tone: 'military' },
   { asset: 'fresh-food.png', tone: 'food' },
 ] as const;
 const partners = [
@@ -681,7 +681,7 @@ export function Homepage({ locale }: { locale: 'en' | 'ar' }) {
           </div>
           <figure className="photo faq-visual" data-reveal>
             <Image
-              src={`${images}questions.webp`}
+              src={`${images}faq-port.webp`}
               alt={copy.faqImageAlt}
               fill
               sizes="(max-width: 767px) 100vw, (max-width: 1100px) 42vw, 40vw"
