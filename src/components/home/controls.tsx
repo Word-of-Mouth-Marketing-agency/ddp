@@ -128,7 +128,7 @@ export function Header({
   return (
     <header className="site-header" data-scrolled={scrolled}>
       <div className="wrap header-inner" inert={open} aria-hidden={open}>
-        <a className="brand" href="#home" aria-label="DDP Egypt">
+        <a className="brand" href={`/${locale}`} aria-label="DDP Egypt">
           <Brand />
         </a>
         <nav
@@ -136,15 +136,37 @@ export function Header({
           className="site-nav"
           aria-label={copy.footerExplore}
         >
-          {headerNavigation.map((index) => (
-            <button
-              key={index}
-              type="button"
-              aria-current={index === 0 ? 'page' : undefined}
-            >
-              {copy.nav[index]}
-            </button>
-          ))}
+          {headerNavigation.map((index) =>
+            index === 0 ? (
+              <Link key={index} href={`/${locale}/`}>
+                {copy.nav[index]}
+              </Link>
+            ) : index === 2 ? (
+              <Link key={index} href={`/${locale}/services`}>
+                {copy.nav[index]}
+              </Link>
+            ) : index === 3 ? (
+              <Link key={index} href={`/${locale}/industries`}>
+                {copy.nav[index]}
+              </Link>
+            ) : index === 5 ? (
+              <Link key={index} href={`/${locale}/insights`}>
+                {copy.nav[index]}
+              </Link>
+            ) : index === 4 ? (
+              <Link key={index} href={`/${locale}/contact`}>
+                {copy.nav[index]}
+              </Link>
+            ) : index === 1 ? (
+              <Link key={index} href={`/${locale}/about`}>
+                {copy.nav[index]}
+              </Link>
+            ) : (
+              <button key={index} type="button">
+                {copy.nav[index]}
+              </button>
+            ),
+          )}
         </nav>
         <div className="header-actions">
           <button
@@ -265,7 +287,9 @@ export function Header({
             </div>
           </div>
           <div className="header-quote">
-            <QuoteLink>{copy.quote}</QuoteLink>
+            <QuoteLink href={`/${locale}/contact#quote-form`}>
+              {copy.quote}
+            </QuoteLink>
           </div>
         </div>
       </div>
@@ -324,19 +348,71 @@ export function Header({
             </button>
           </div>
           <nav className="mobile-menu-nav" aria-label={copy.footerExplore}>
-            {headerNavigation.map((index) => (
-              <button
-                key={index}
-                type="button"
-                aria-current={index === 0 ? 'page' : undefined}
-                onClick={() => closeMobileMenu()}
-              >
-                {copy.nav[index]}
-              </button>
-            ))}
+            {headerNavigation.map((index) =>
+              index === 0 ? (
+                <Link
+                  key={index}
+                  href={`/${locale}/`}
+                  onClick={() => closeMobileMenu()}
+                >
+                  {copy.nav[index]}
+                </Link>
+              ) : index === 2 ? (
+                <Link
+                  key={index}
+                  href={`/${locale}/services`}
+                  onClick={() => closeMobileMenu()}
+                >
+                  {copy.nav[index]}
+                </Link>
+              ) : index === 3 ? (
+                <Link
+                  key={index}
+                  href={`/${locale}/industries`}
+                  onClick={() => closeMobileMenu()}
+                >
+                  {copy.nav[index]}
+                </Link>
+              ) : index === 5 ? (
+                <Link
+                  key={index}
+                  href={`/${locale}/insights`}
+                  onClick={() => closeMobileMenu()}
+                >
+                  {copy.nav[index]}
+                </Link>
+              ) : index === 4 ? (
+                <Link
+                  key={index}
+                  href={`/${locale}/contact`}
+                  onClick={() => closeMobileMenu()}
+                >
+                  {copy.nav[index]}
+                </Link>
+              ) : index === 1 ? (
+                <Link
+                  key={index}
+                  href={`/${locale}/about`}
+                  onClick={() => closeMobileMenu()}
+                >
+                  {copy.nav[index]}
+                </Link>
+              ) : (
+                <button
+                  key={index}
+                  type="button"
+                  onClick={() => closeMobileMenu()}
+                >
+                  {copy.nav[index]}
+                </button>
+              ),
+            )}
           </nav>
           <div className="mobile-menu-quote">
-            <QuoteLink onClick={() => closeMobileMenu(false)}>
+            <QuoteLink
+              href={`/${locale}/contact#quote-form`}
+              onClick={() => closeMobileMenu(false)}
+            >
               {copy.quote}
             </QuoteLink>
           </div>

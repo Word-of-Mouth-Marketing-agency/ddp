@@ -4,7 +4,7 @@ const en = {
   menu: 'Menu',
   quote: 'Request a Quote',
   heroEyebrow: 'Freight Forwarding | Customs | Door-to-Door',
-  heroQuote: 'Start Your Shipment',
+  heroQuote: 'Explore Services',
   heroLines: ['Global Trade.', 'Delivered Duty Paid.'],
   heroCopy:
     'DDP Egypt takes full ownership of your shipment: freight, customs clearance, duties and final delivery, under one accountable partner and one all-inclusive price. You focus on growth. We deliver everything else.',
@@ -127,7 +127,7 @@ const ar: typeof en = {
   menu: 'القائمة',
   quote: 'طلب عرض سعر',
   heroEyebrow: 'الشحن الدولي | التخليص الجمركي | التوصيل من الباب إلى الباب',
-  heroQuote: 'ابدأ شحنتك',
+  heroQuote: 'استكشف خدماتنا',
   heroLines: ['تجارة عالمية.', 'تسليم شامل الرسوم.'],
   heroCopy:
     'تتولى دي دي بي مصر مسؤولية شحنتك بالكامل، من الشحن والتخليص الجمركي والرسوم إلى التسليم النهائي، عبر شريك واحد مسؤول وبسعر شامل لجميع التكاليف. ركّز على نمو أعمالك، ونحن نتولى الباقي.',

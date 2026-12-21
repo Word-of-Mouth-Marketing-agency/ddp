@@ -1,9 +1,7 @@
 import Image from 'next/image';
-import type { ReactNode } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
-  Clock,
   Mail,
   MapPin,
   Phone,
@@ -16,6 +14,9 @@ import { DecorativeCursor } from './decorative-cursor';
 import { HeroVideo } from './hero-video';
 import { Brand, QuoteLink } from './links';
 import { HomeMotion } from './motion';
+import { HomepageAdditions } from './homepage-additions';
+import { AboutCarousel } from './about-carousel';
+import { NetworkMap } from './network-map';
 import './homepage.css';
 
 const images = '/assets/images/';
@@ -179,20 +180,7 @@ function Heading({
   );
 }
 
-function TextLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a className="text-link" href={href}>
-      {children}
-      <ArrowRight
-        className="ui-icon ui-icon-directional"
-        aria-hidden="true"
-        focusable="false"
-      />
-    </a>
-  );
-}
-
-function Hero({ copy }: { copy: HomeCopy }) {
+function Hero({ copy, locale }: { copy: HomeCopy; locale: `en` | `ar` }) {
   return (
     <section
       className="hero"
@@ -226,10 +214,7 @@ function Hero({ copy }: { copy: HomeCopy }) {
           </p>
           <div className="hero-actions">
             <span className="hero-action" data-hero-animated="true">
-              <QuoteLink>{copy.heroQuote}</QuoteLink>
-            </span>
-            <span className="hero-action" data-hero-animated="true">
-              <TextLink href="#services">{copy.explore}</TextLink>
+              <QuoteLink href={`/${locale}/contact#quote-form`}>{copy.heroQuote}</QuoteLink>
             </span>
           </div>
         </div>
@@ -238,7 +223,7 @@ function Hero({ copy }: { copy: HomeCopy }) {
   );
 }
 
-function About({ copy }: { copy: HomeCopy }) {
+function About({ copy, locale }: { copy: HomeCopy; locale: 'en' | 'ar' }) {
   return (
     <section id="about" className="section about" aria-labelledby="about-title">
       <div className="wrap about-inner">
@@ -274,15 +259,8 @@ function About({ copy }: { copy: HomeCopy }) {
             />
           </a>
         </div>
-        <div className="about-artwork" aria-hidden="true">
-          <div className="about-aircraft-entrance" data-about-aircraft>
-            <Image
-              src={`${images}about-passenger-jet-top-down.webp`}
-              alt=""
-              fill
-              sizes="(max-width: 899px) 100vw, 45vw"
-            />
-          </div>
+        <div className="about-artwork">
+          <AboutCarousel locale={locale} />
         </div>
       </div>
     </section>
@@ -391,15 +369,7 @@ function Network({ copy }: { copy: HomeCopy }) {
             ))}
           </dl>
         </div>
-        <figure className="network-figure network-map" data-reveal>
-          <Image
-            src={`${images}global-network-map.webp`}
-            alt={copy.networkMapLabel}
-            fill
-            sizes="(max-width: 767px) 100vw, 48vw"
-            unoptimized
-          />
-        </figure>
+        <NetworkMap label={copy.networkMapLabel} />
       </div>
     </section>
   );
@@ -560,7 +530,7 @@ function PartnerCarousel({ locale }: { locale: 'en' | 'ar' }) {
   );
 }
 
-function Footer({ copy }: { copy: HomeCopy }) {
+export function Footer({ copy }: { copy: HomeCopy }) {
   return (
     <footer id="contact" className="site-footer">
       <div className="wrap footer-wrap">
@@ -627,10 +597,6 @@ function Footer({ copy }: { copy: HomeCopy }) {
                 <MapPin aria-hidden="true" />
                 <span>{copy.address}</span>
               </span>
-              <span className="footer-contact-item">
-                <Clock aria-hidden="true" />
-                <span>{copy.footerHours}</span>
-              </span>
             </address>
           </div>
         </div>
@@ -679,10 +645,11 @@ export function Homepage({ locale }: { locale: 'en' | 'ar' }) {
         locale={locale}
       />
       <main id="main-content" tabIndex={-1}>
-        <Hero copy={copy} />
+        <Hero copy={copy} locale={locale} />
         <PartnerCarousel locale={locale} />
-        <About copy={copy} />
+        <About copy={copy} locale={locale} />
         <Services copy={copy} locale={locale} />
+        <HomepageAdditions locale={locale} />
         <Network copy={copy} />
         <Industries copy={copy} />
         <CrossedMarquee phrases={copy.marqueePhrases} />
@@ -717,7 +684,7 @@ export function Homepage({ locale }: { locale: 'en' | 'ar' }) {
               {copy.ctaDescription}
             </p>
             <div className="final-cta-actions">
-              <QuoteLink reveal>{copy.ctaQuote}</QuoteLink>
+              <QuoteLink href={`/${locale}/contact#quote-form`} reveal>{copy.ctaQuote}</QuoteLink>
               <a
                 className="button final-cta-contact"
                 href="#contact"
