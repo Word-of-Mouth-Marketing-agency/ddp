@@ -7,20 +7,26 @@ import {
   Phone,
   Plus,
 } from 'lucide-react';
-import { contactEmail, homeCopy, navigation, type HomeCopy } from './content';
+import { contactEmail, homeCopy, type HomeCopy } from './content';
 import { Header, QuoteDialog } from './controls';
 import { FooterScrollToTop } from './footer-controls';
 import { DecorativeCursor } from './decorative-cursor';
 import { HeroVideo } from './hero-video';
-import { Brand, QuoteLink } from './links';
+import { Brand } from './links';
 import { HomeMotion } from './motion';
 import { HomepageAdditions } from './homepage-additions';
 import { AboutCarousel } from './about-carousel';
+import { IndustriesCarousel } from './industries-carousel';
+import { Newsletter } from './newsletter';
+import { Testimonials } from './testimonials';
+import { services as servicePages } from '@/components/services/content';
 import { NetworkMap } from './network-map';
 import './homepage.css';
 
 const images = '/assets/images/';
+// Order matches `services` in content.ts and the service pages.
 const serviceImages = [
+  'services/ddp-door-to-door',
   'services/air-transport',
   'services/maritime-transport',
   'services/road-transport',
@@ -30,7 +36,6 @@ const serviceImages = [
   'services/cargo-insurance',
   'services/military-shipping',
 ];
-const serviceCardOrder = [0, 1, 2, 3, 6, 7, 4, 5];
 const shippedProductImages = [
   { asset: 'herb-bowl.png', tone: 'herbs' },
   { asset: 'construction-materials.webp', tone: 'construction' },
@@ -180,7 +185,7 @@ function Heading({
   );
 }
 
-function Hero({ copy, locale }: { copy: HomeCopy; locale: `en` | `ar` }) {
+function Hero({ copy }: { copy: HomeCopy }) {
   return (
     <section
       className="hero"
@@ -214,7 +219,16 @@ function Hero({ copy, locale }: { copy: HomeCopy; locale: `en` | `ar` }) {
           </p>
           <div className="hero-actions">
             <span className="hero-action" data-hero-animated="true">
-              <QuoteLink href={`/${locale}/contact#quote-form`}>{copy.heroQuote}</QuoteLink>
+              <a className="button button-red" href="#services">
+                {copy.heroExplore}
+                <ArrowRight
+                  className="ui-icon ui-icon-directional"
+                  aria-hidden="true"
+                  focusable="false"
+                  size={18}
+                  strokeWidth={1.8}
+                />
+              </a>
             </span>
           </div>
         </div>
@@ -246,7 +260,7 @@ function About({ copy, locale }: { copy: HomeCopy; locale: 'en' | 'ar' }) {
           ))}
           <a
             className="button button-red about-cta"
-            href="#services"
+            href={`/${locale}/about/`}
             data-reveal
           >
             {copy.aboutLink}
@@ -267,7 +281,7 @@ function About({ copy, locale }: { copy: HomeCopy; locale: 'en' | 'ar' }) {
   );
 }
 
-function Services({ copy, locale }: { copy: HomeCopy; locale: 'en' | 'ar' }) {
+function Services({ copy }: { copy: HomeCopy }) {
   return (
     <section id="services" className="section services">
       <div className="wrap">
@@ -276,41 +290,31 @@ function Services({ copy, locale }: { copy: HomeCopy; locale: 'en' | 'ar' }) {
           <p className="body-copy">{copy.servicesIntro}</p>
         </div>
         <div className="service-grid" data-reveal-group>
-          {serviceCardOrder.map((serviceIndex, cardIndex) => {
-            const title =
-              serviceIndex === 4
-                ? locale === 'ar'
-                  ? 'مناولة المشاريع والحمولات كبيرة الحجم'
-                  : 'Project & Oversize Cargo Handling'
-                : serviceIndex === 5
-                  ? locale === 'ar'
-                    ? 'حلول التخزين'
-                    : 'Warehousing Solutions'
-                  : serviceIndex === 7
-                    ? locale === 'ar'
-                      ? 'الشحن العسكري'
-                      : 'Military Shipping'
-                    : copy.services[serviceIndex][0];
-
+          {/* DDP Door-to-Door (index 0) is listed in the footer only. */}
+          {copy.services.slice(1).map(([title, text], offset) => {
+            const serviceIndex = offset + 1;
             return (
               <article
                 className="service-card"
                 data-reveal
                 data-reveal-start="top 92%"
-                data-reveal-stagger-index={cardIndex % 4}
-                key={serviceIndex}
+                data-reveal-stagger-index={offset % 4}
+                key={servicePages[serviceIndex]?.slug ?? title}
                 id={`service-${serviceIndex}`}
               >
                 <div className="service-artwork" aria-hidden="true">
                   <div className="service-object">
                     <Photo
                       name={serviceImages[serviceIndex]}
-                      sizes="(max-width: 560px) 88vw, (max-width: 1199px) 42vw, 22vw"
+                      sizes="(max-width: 560px) 88vw, (max-width: 1199px) 42vw, 30vw"
                     />
                   </div>
                 </div>
                 <div className="service-content">
-                  <h3>{title}</h3>
+                  <div className="service-card-copy">
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
                   <a
                     className="service-link"
                     href={`mailto:${contactEmail}`}
@@ -407,14 +411,18 @@ function CrossedMarquee({ phrases }: { phrases: HomeCopy['marqueePhrases'] }) {
   );
 }
 
-function Industries({ copy }: { copy: HomeCopy }) {
+function Industries({ copy, locale }: { copy: HomeCopy; locale: 'en' | 'ar' }) {
   return (
     <section id="industries" className="section industries">
       <div className="wrap industries-inner">
         <div className="industries-heading">
-          <Heading label={copy.industryTag} title={copy.industryTitle} />
+          <Heading
+            label={copy.industryTag}
+            title={copy.industryTitle}
+            description={copy.sectorsIntro}
+          />
         </div>
-        <ul className="ship-grid">
+        <ul className="ship-grid" data-reveal-group>
           {copy.industries.map((title, index) => {
             const product = shippedProductImages[index];
             if (!product) return null;
@@ -422,30 +430,39 @@ function Industries({ copy }: { copy: HomeCopy }) {
               <li
                 className={`ship-card ship-card--${product.tone}`}
                 key={title}
+                data-reveal
               >
-                <div className="ship-card-copy">
-                  <h3>{title}</h3>
-                  <p className="ship-card-prompt">
-                    <span>{copy.industryLearnMore}</span>
-                    <ArrowUpRight
-                      className="ship-card-arrow"
-                      aria-hidden="true"
-                      focusable="false"
-                    />
-                  </p>
+                <h3>{title}</h3>
+                <div className="ship-card-media">
+                  <Image
+                    className="ship-card-product"
+                    src={`${images}industries/${product.asset}`}
+                    alt={title}
+                    width={1536}
+                    height={1024}
+                    sizes="(max-width: 1023px) 46vw, 24vw"
+                  />
                 </div>
-                <Image
-                  className="ship-card-product"
-                  src={`${images}industries/${product.asset}`}
-                  alt={title}
-                  width={1536}
-                  height={1024}
-                  sizes="(max-width: 680px) 92vw, (max-width: 1023px) 44vw, 42vw"
-                />
+                <p className="ship-card-prompt">
+                  <span>{copy.industryLearnMore}</span>
+                  <ArrowUpRight
+                    className="ship-card-arrow"
+                    aria-hidden="true"
+                    focusable="false"
+                  />
+                </p>
               </li>
             );
           })}
         </ul>
+        <IndustriesCarousel
+          sectors={copy.sectors}
+          label={copy.sectorsLabel}
+          ctaLabel={copy.sectorsCta}
+          ctaHref={`/${locale}/industries/`}
+          prevLabel={copy.carouselPrev}
+          nextLabel={copy.carouselNext}
+        />
       </div>
     </section>
   );
@@ -530,13 +547,27 @@ function PartnerCarousel({ locale }: { locale: 'en' | 'ar' }) {
   );
 }
 
-export function Footer({ copy }: { copy: HomeCopy }) {
+const footerCompanyLinks = [
+  { index: 0, path: '' },
+  { index: 1, path: 'about/' },
+  { index: 3, path: 'industries/' },
+  { index: 5, path: 'insights/' },
+  { index: 4, path: 'contact/' },
+] as const;
+
+export function Footer({
+  copy,
+  locale,
+}: {
+  copy: HomeCopy;
+  locale: 'en' | 'ar';
+}) {
   return (
     <footer id="contact" className="site-footer">
       <div className="wrap footer-wrap">
         <div className="footer-grid" data-reveal-group>
           <div className="footer-column footer-company" data-reveal>
-            <a href="#home" aria-label="DDP Egypt">
+            <a href={`/${locale}/`} aria-label="DDP Egypt">
               <Brand />
             </a>
             <p>{copy.footerLine}</p>
@@ -568,9 +599,9 @@ export function Footer({ copy }: { copy: HomeCopy }) {
           <div className="footer-column" data-reveal>
             <h2>{copy.footerQuickLinks}</h2>
             <ul>
-              {navigation.map((href, index) => (
-                <li key={href}>
-                  <a href={href}>{copy.nav[index]}</a>
+              {footerCompanyLinks.map(({ index, path }) => (
+                <li key={path || 'home'}>
+                  <a href={`/${locale}/${path}`}>{copy.nav[index]}</a>
                 </li>
               ))}
             </ul>
@@ -645,13 +676,14 @@ export function Homepage({ locale }: { locale: 'en' | 'ar' }) {
         locale={locale}
       />
       <main id="main-content" tabIndex={-1}>
-        <Hero copy={copy} locale={locale} />
+        <Hero copy={copy} />
         <PartnerCarousel locale={locale} />
         <About copy={copy} locale={locale} />
-        <Services copy={copy} locale={locale} />
+        <Services copy={copy} />
         <HomepageAdditions locale={locale} />
         <Network copy={copy} />
-        <Industries copy={copy} />
+        <Industries copy={copy} locale={locale} />
+        <Testimonials copy={copy} />
         <CrossedMarquee phrases={copy.marqueePhrases} />
         <section className="section wrap editorial faq-section" id="faq">
           <div className="faq-copy">
@@ -671,37 +703,9 @@ export function Homepage({ locale }: { locale: 'en' | 'ar' }) {
             />
           </figure>
         </section>
-        <section className="final-cta" aria-labelledby="final-cta-title">
-          <div className="wrap final-cta-content" data-reveal-group>
-            <h2 id="final-cta-title" data-reveal>
-              {copy.ctaTitleBefore}
-              <span className="final-cta-highlight">
-                {copy.ctaTitleHighlight}
-              </span>
-              {copy.ctaTitleAfter}
-            </h2>
-            <p className="final-cta-description" data-reveal>
-              {copy.ctaDescription}
-            </p>
-            <div className="final-cta-actions">
-              <QuoteLink href={`/${locale}/contact#quote-form`} reveal>{copy.ctaQuote}</QuoteLink>
-              <a
-                className="button final-cta-contact"
-                href="#contact"
-                data-reveal
-              >
-                {copy.ctaContact}
-                <ArrowRight
-                  className="ui-icon ui-icon-directional"
-                  aria-hidden="true"
-                  focusable="false"
-                />
-              </a>
-            </div>
-          </div>
-        </section>
+        <Newsletter copy={copy} />
       </main>
-      <Footer copy={copy} />
+      <Footer copy={copy} locale={locale} />
       <FooterScrollToTop label={copy.scrollToTop} />
       <QuoteDialog
         copy={{

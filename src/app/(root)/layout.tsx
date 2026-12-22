@@ -4,9 +4,9 @@ import { MotionPrimer } from '@/components/home/motion-prime';
 import '../globals.css';
 
 export const metadata: Metadata = {
-  title: 'DDP Egypt | Freight Forwarding & Logistics',
+  title: 'DDP Egypt | Door-to-Door Freight & Customs Clearance',
   description:
-    'DDP Egypt coordinates air, maritime and road freight, customs clearance and door-to-door delivery.',
+    'End-to-end DDP shipping by air, sea and road. Customs clearance, duties and delivery handled by one partner, at one all-inclusive price.',
   icons: {
     icon: [
       {

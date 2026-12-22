@@ -28,7 +28,9 @@ export function AboutCarousel({ locale }: { locale: Locale }) {
   const [activeSlide, setActiveSlide] = useState(0);
   const isArabic = locale === 'ar';
   const move = (amount: number) =>
-    setActiveSlide((current) => (current + amount + slides.length) % slides.length);
+    setActiveSlide(
+      (current) => (current + amount + slides.length) % slides.length,
+    );
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -66,14 +68,19 @@ export function AboutCarousel({ locale }: { locale: Locale }) {
         >
           <ChevronUp aria-hidden="true" size={20} strokeWidth={1.8} />
         </button>
-        <div className="about-carousel-dots" aria-label={isArabic ? 'اختر شريحة' : 'Choose a slide'}>
+        <div
+          className="about-carousel-dots"
+          aria-label={isArabic ? 'اختر شريحة' : 'Choose a slide'}
+        >
           {slides.map((_, index) => (
             <button
               className="about-carousel-dot"
               type="button"
               key={index}
               onClick={() => setActiveSlide(index)}
-              aria-label={isArabic ? `الشريحة ${index + 1}` : `Slide ${index + 1}`}
+              aria-label={
+                isArabic ? `الشريحة ${index + 1}` : `Slide ${index + 1}`
+              }
               aria-current={activeSlide === index ? 'true' : undefined}
             >
               <span />

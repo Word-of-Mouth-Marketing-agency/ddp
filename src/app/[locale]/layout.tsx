@@ -16,12 +16,12 @@ export async function generateMetadata({
   return {
     title:
       locale === 'ar'
-        ? 'دي دي بي مصر | الشحن والخدمات اللوجستية'
-        : 'DDP Egypt | Freight Forwarding & Logistics',
+        ? 'DDP Egypt | شحن من الباب إلى الباب وتخليص جمركي'
+        : 'DDP Egypt | Door-to-Door Freight & Customs Clearance',
     description:
       locale === 'ar'
-        ? 'خدمات الشحن الجوي والبحري والبري والتخليص الجمركي والتسليم من الباب إلى الباب.'
-        : 'DDP Egypt coordinates air, maritime and road freight, customs clearance and door-to-door delivery.',
+        ? 'شحن DDP متكامل جوًا وبحرًا وبرًا. تخليص جمركي وسداد رسوم وتسليم عبر شريك واحد وبسعر واحد شامل.'
+        : 'End-to-end DDP shipping by air, sea and road. Customs clearance, duties and delivery handled by one partner, at one all-inclusive price.',
     icons: {
       icon: [
         {

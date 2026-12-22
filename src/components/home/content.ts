@@ -4,11 +4,10 @@ const en = {
   menu: 'Menu',
   quote: 'Request a Quote',
   heroEyebrow: 'Freight Forwarding | Customs | Door-to-Door',
-  heroQuote: 'Explore Services',
+  heroExplore: 'Explore Our Services',
   heroLines: ['Global Trade.', 'Delivered Duty Paid.'],
   heroCopy:
     'DDP Egypt takes full ownership of your shipment: freight, customs clearance, duties and final delivery, under one accountable partner and one all-inclusive price. You focus on growth. We deliver everything else.',
-  explore: 'Explore services',
   aboutEyebrow: 'Who We Are',
   aboutTitleBefore: 'One Partner. One Price.',
   aboutTitleAccent: 'Total Accountability.',
@@ -18,29 +17,47 @@ const en = {
   ],
   aboutLink: 'More About Us',
   servicesTag: 'Our services',
-  servicesTitle: 'The right way to move your cargo.',
+  servicesTitle:
+    'Complete Logistics Solutions, Engineered Around Your Business',
   servicesIntro:
-    'Choose a transport mode that suits your schedule and budget. We can coordinate the rest of the journey, too.',
+    'From a single urgent parcel to a full-scale industrial project, we deliver the right mode, the right route and the right price.',
   services: [
-    ['Air Transport', 'Priority freight for shipments on tight deadlines.'],
     [
-      'Maritime Transport',
-      'Full and shared container options for international ocean freight.',
+      'DDP Door-to-Door',
+      'Fully landed delivery with freight, customs, duties and taxes handled in one transparent price.',
+    ],
+    [
+      'Air Freight',
+      'Fast, secure air cargo for time-critical and high-value shipments worldwide.',
+    ],
+    [
+      'Sea Freight',
+      "FCL, LCL, RoRo and breakbulk solutions on the world's major trade lanes.",
     ],
     [
       'Road Transport',
-      'Door-to-door transport for local and cross-border shipments.',
+      'Domestic and cross-border trucking with the right vehicle for every load.',
     ],
     [
       'Customs Brokerage',
-      'Clearance, documentation and coordination at the border.',
+      'Expert clearance for every shipment type, regime and declaration.',
     ],
     [
       'Project & Oversize Cargo',
-      'Route planning and handling for large, heavy or complex loads.',
+      'Engineered logistics for heavy, out-of-gauge and project cargo.',
     ],
-    ['Warehousing', 'Storage and coordination between transport legs.'],
-    ['Cargo Insurance', 'Coverage options tailored to your cargo and route.'],
+    [
+      'Warehousing & Distribution',
+      'Secure, scalable storage with value-added services and inventory control.',
+    ],
+    [
+      'Cargo Insurance',
+      'Comprehensive cover that protects the value of your goods in transit.',
+    ],
+    [
+      'Defense & Government Logistics',
+      'Secure, fully compliant transport of defense equipment and sensitive cargo.',
+    ],
   ],
   networkTag: 'Global network',
   networkTitle: 'Egypt at the center of global trade.',
@@ -54,7 +71,7 @@ const en = {
   ],
   networkMapLabel: 'World map with red location pins showing global coverage',
   industryTag: 'Cargo categories',
-  industryTitle: 'What We Ship',
+  industryTitle: 'Sector Expertise That Understands Your Cargo',
   industryLearnMore: 'Learn More',
   industries: [
     'Herbs',
@@ -62,49 +79,145 @@ const en = {
     'Military Supplies',
     'Fresh Food',
   ],
+  sectorsIntro:
+    'Every industry moves differently. Our solutions are shaped by the specific demands, regulations and timelines of your sector.',
+  sectorsCta: 'Explore Industries',
+  sectorsLabel: 'More industries we serve',
+  carouselPrev: 'Previous industries',
+  carouselNext: 'Next industries',
+  sectors: [
+    {
+      title: 'Automotive & Spare Parts',
+      tags: ['RoRo', 'Container', 'Air'],
+      text: 'Just-in-time delivery of vehicles, components and spare parts, by RoRo, container or air, keeping production lines and service centers running.',
+    },
+    {
+      title: 'Pharmaceuticals & Healthcare',
+      tags: ['Temperature-sensitive', 'Regulatory documents'],
+      text: 'Careful, compliant handling of medicines, medical devices and supplies, with temperature-sensitive options and full regulatory documentation.',
+    },
+    {
+      title: 'Electronics & Technology',
+      tags: ['High-value', 'Insured'],
+      text: 'Secure, fast transport for high-value devices and components, with insurance and minimal handling.',
+    },
+    {
+      title: 'Furniture & Interiors',
+      tags: ['Consolidation', 'Door delivery'],
+      text: 'Protective handling, consolidation and door delivery for bulky and delicate pieces.',
+    },
+    {
+      title: 'Food & Beverage',
+      tags: ['Reefer', 'Health certificates'],
+      text: 'Reefer and fast-transit solutions with the health certificates and approvals your products require.',
+    },
+    {
+      title: 'Energy, Industrial & Infrastructure Projects',
+      tags: ['Project cargo', 'Heavy-lift'],
+      text: 'Project and heavy-lift logistics for power, construction and manufacturing projects.',
+    },
+  ],
   marqueePhrases: [
     'Global Shipping',
     'Freight Forwarding',
     'Worldwide Delivery',
     'Logistics Solutions',
   ],
-  faqTag: 'Frequently asked questions',
-  faqTitle: 'Good to know before you ship.',
-  faqIntro:
-    'Quick answers about our services and the details that help us plan each shipment.',
+  testimonialsTag: 'Testimonials',
+  testimonialsTitle: 'Trusted by Businesses That Cannot Afford Delays',
+  testimonialsPrev: 'Previous review',
+  testimonialsNext: 'Next review',
+  // DEMO CONTENT: these reviews and names are invented placeholders so the
+  // carousel can be designed and reviewed. Replace them with real, approved
+  // client quotes (name, title, company) before the site goes live.
+  testimonials: [
+    {
+      quote:
+        'Customs used to be where our shipments stalled. With DDP Egypt it became the most predictable part of the journey: one quote, one contact, and the cargo arrives cleared.',
+      name: 'Omar Haddad',
+      role: 'Head of Procurement',
+      company: 'Delta Industrial Supplies',
+    },
+    {
+      quote:
+        'Temperature-sensitive shipments need people who pick up the phone. DDP Egypt kept us informed at every milestone and never left us guessing.',
+      name: 'Laila Mansour',
+      role: 'Supply Chain Manager',
+      company: 'Nile Pharma Distribution',
+    },
+    {
+      quote:
+        'The landed cost in the quotation was the landed cost on the invoice. For the first time we could price our imports with confidence.',
+      name: 'Karim Fathy',
+      role: 'Operations Director',
+      company: 'Cairo Auto Parts Co.',
+    },
+    {
+      quote:
+        'Bulky, delicate pieces arrived at our door without a scratch, and every document was handled before we even had to ask.',
+      name: 'Hana Said',
+      role: 'Import Manager',
+      company: 'Alexandria Furniture Group',
+    },
+    {
+      quote:
+        'Moving heavy project cargo is all about planning. Their team surveyed the route, secured the permits and kept us on schedule.',
+      name: 'Youssef Ragab',
+      role: 'Project Manager',
+      company: 'Delta Energy Works',
+    },
+  ],
+  faqTag: 'FAQ',
+  faqTitle: 'Frequently Asked Questions',
+  faqIntro: '',
   faqImageAlt: 'Cargo ship carrying freight through dark waters',
   faq: [
     [
-      'What logistics services do you offer?',
-      'We arrange air, ocean and road freight, customs clearance, warehousing, cargo insurance and transport for project or oversized cargo.',
+      'What does DDP (Delivered Duty Paid) mean?',
+      'DDP means the shipment is delivered to your door with all transport costs, customs clearance, duties and taxes already handled and paid. You receive your goods without dealing with carriers, customs or unexpected charges.',
     ],
     [
-      'What does Delivered Duty Paid mean?',
-      'Under Delivered Duty Paid (DDP), the seller arranges delivery to the agreed destination and is responsible for import clearance, duties and applicable taxes. The buyer normally handles unloading.',
+      'How do I choose between air, sea and road freight?',
+      'It depends on urgency, cargo value, volume and budget. Air is fastest for urgent or high-value goods; sea is most economical for large volumes; road is ideal for domestic and regional routes. Our team will recommend the optimal mode, or a combination, for your shipment.',
     ],
     [
-      'Can you handle specialized or oversized cargo?',
-      'Yes. Share the dimensions, weight and handling needs so our team can assess the route, equipment and documentation.',
+      'Is air freight suitable for every type of cargo?',
+      'Most cargo can move by air, including perishables, pharmaceuticals and electronics. Dangerous goods are accepted subject to IATA regulations and correct classification, packing and documentation, all of which we manage for you.',
     ],
     [
-      'What do you need to prepare a quote?',
-      'Send the origin, destination, cargo description, dimensions, weight and target delivery date. Mention any special handling or customs requirements.',
+      'When is sea freight the better choice?',
+      'Sea freight is the most cost-effective option for large, heavy or non-urgent shipments. With FCL and LCL options, it suits everything from full production runs to smaller consignments.',
+    ],
+    [
+      'Do you handle road freight for local and regional trade?',
+      'Yes. We cover all Egyptian seaports and airports for domestic delivery, and provide cross-border trucking to neighboring countries with full customs coordination.',
+    ],
+    [
+      'How quickly will I receive a quotation?',
+      'Within 24 business hours of receiving your shipment details, often sooner for standard routes.',
     ],
   ],
+  newsletterTitle: 'Stay Ahead of Global Trade',
+  newsletterText:
+    'Customs regulation updates, freight market insights and practical guidance for importers and exporters, delivered to your inbox.',
+  newsletterLabel: 'Your business email',
+  newsletterButton: 'Subscribe',
+  newsletterSubject: 'Newsletter subscription',
+  newsletterBody:
+    'Please add this email address to the DDP Egypt newsletter: {email}',
   ctaTitleBefore: 'Ready to ',
   ctaTitleHighlight: 'Move Your Business',
   ctaTitleAfter: ' Forward?',
-  ctaQuote: 'Start Your Shipment',
+  ctaQuote: 'Request a Quote',
   ctaDescription:
     'Tell us what you need to move, where it needs to go and when. Our specialists will design the right solution and send you a clear, all-inclusive quotation within 24 business hours.',
   ctaContact: 'Contact Us',
   footerLine:
     'DDP Egypt is a Cairo-based freight forwarding and logistics company delivering end-to-end, duty-paid shipping solutions by air, sea and road, backed by expert customs brokerage, warehousing and cargo insurance.',
   footerExplore: 'Explore',
-  footerQuickLinks: 'Quick Links',
+  footerQuickLinks: 'Company',
   footerServices: 'Services',
-  footerContact: 'Contact Information',
-  footerHours: 'Sunday to Thursday, 9:00 AM to 6:00 PM',
+  footerContact: 'Get in Touch',
   footerLegalLabel: 'Legal links',
   privacyPolicy: 'Privacy Policy',
   termsAndConditions: 'Terms & Conditions',
@@ -122,53 +235,82 @@ const en = {
   emailFallback: 'Email the freight team directly',
 };
 const ar: typeof en = {
-  nav: ['الرئيسية', 'من نحن', 'الخدمات', 'القطاعات', 'اتصل بنا', 'رؤى'],
+  nav: [
+    'الرئيسية',
+    'من نحن',
+    'خدماتنا',
+    'القطاعات',
+    'تواصل معنا',
+    'رؤى ومقالات',
+  ],
   skip: 'انتقل إلى المحتوى',
   menu: 'القائمة',
-  quote: 'طلب عرض سعر',
-  heroEyebrow: 'الشحن الدولي | التخليص الجمركي | التوصيل من الباب إلى الباب',
-  heroQuote: 'استكشف خدماتنا',
-  heroLines: ['تجارة عالمية.', 'تسليم شامل الرسوم.'],
+  quote: 'اطلب عرض سعر',
+  heroEyebrow: 'شحن دولي | تخليص جمركي | من الباب إلى الباب',
+  heroExplore: 'استكشف خدماتنا',
+  heroLines: ['تجارتك العالمية…', 'تصلك والرسوم مدفوعة.'],
   heroCopy:
-    'تتولى دي دي بي مصر مسؤولية شحنتك بالكامل، من الشحن والتخليص الجمركي والرسوم إلى التسليم النهائي، عبر شريك واحد مسؤول وبسعر شامل لجميع التكاليف. ركّز على نمو أعمالك، ونحن نتولى الباقي.',
-  explore: 'استكشف الخدمات',
+    'تتولّى DDP Egypt مسؤولية شحنتك بالكامل: النقل، والتخليص الجمركي، والرسوم، والتسليم النهائي، عبر شريك واحد مسؤول وسعر واحد شامل. ركّز أنت على نمو أعمالك، ونحن نتكفّل بكل ما عدا ذلك.',
   aboutEyebrow: 'من نحن',
   aboutTitleBefore: 'شريك واحد. سعر واحد.',
   aboutTitleAccent: 'مسؤولية كاملة.',
   aboutCopy: [
-    'لا ينبغي أن يعني الشحن الدولي التنسيق بين عدة ناقلين ووسطاء، أو مواجهة رسوم خفية ومواعيد غير مؤكدة. في دي دي بي مصر، بنينا شركتنا على وعد واحد: أن تصل بضاعتك إلى وجهتها بعد التخليص الجمركي وسداد الرسوم، وفي الموعد المحدد، من دون مفاجآت.',
-    'نجمع بين خبرة عميقة في الجمارك المصرية والدولية ومرونة فريق متخصص يقوده خبراء. نخطط لكل شحنة بدقة ونديرها من البداية إلى النهاية، ويدعمك أشخاص يجيبون عن اتصالك ويعرفون شحنتك جيدًا.',
+    'لا ينبغي أن يعني الشحن الدولي التنقّل بين شركات نقل ووسطاء متعددين، ورسوم خفية، ومواعيد غير مؤكدة. في DDP Egypt، بنينا شركتنا على وعد واحد: أن تصل بضائعك إلى وجهتها مخلّصة جمركيًا، مدفوعة الرسوم، وفي موعدها، دون أي مفاجآت.',
+    'نجمع بين خبرة عميقة في الأنظمة الجمركية المصرية والدولية، ومرونة فريق متخصص يقوده خبراء ذوو باع طويل. كل شحنة تُخطَّط بدقة، وتُدار من البداية إلى النهاية، ويتابعها أشخاص يردّون على اتصالك ويعرفون تفاصيل شحنتك جيدًا.',
   ],
-  aboutLink: 'اعرف المزيد عنّا',
+  aboutLink: 'تعرّف علينا أكثر',
   servicesTag: 'خدماتنا',
-  servicesTitle: 'الطريقة الأنسب لشحن بضائعك.',
+  servicesTitle: 'حلول لوجستية متكاملة، مصمّمة حول احتياجات أعمالك',
   servicesIntro:
-    'اختر وسيلة النقل المناسبة لجدولك وميزانيتك، ودعنا ننسّق بقية مراحل الشحن.',
+    'من شحنة عاجلة واحدة إلى مشروع صناعي متكامل، نوفّر لك الوسيلة الأنسب، والمسار الأمثل، والسعر الأفضل.',
   services: [
-    ['النقل الجوي', 'شحن سريع للبضائع التي تتطلب التسليم في وقت قصير.'],
-    ['النقل البحري', 'خيارات الحاويات الكاملة والمشتركة للشحن البحري الدولي.'],
-    ['النقل البري', 'نقل من الباب إلى الباب داخل مصر وعبر الحدود.'],
-    ['التخليص الجمركي', 'إعداد المستندات والتنسيق مع الجهات الجمركية.'],
     [
-      'شحن المشاريع والحمولات كبيرة الحجم',
-      'تخطيط المسارات ومناولة الشحنات الثقيلة أو كبيرة الحجم.',
+      'الشحن من الباب إلى الباب (DDP)',
+      'تسليم متكامل حتى باب منشأتك، يشمل النقل والتخليص والرسوم والضرائب بسعر واحد واضح.',
     ],
-    ['التخزين', 'تخزين البضائع وتنسيق انتقالها بين مراحل النقل.'],
-    ['تأمين الشحنات', 'خيارات تأمين تناسب بضائعك ومسارها.'],
+    [
+      'الشحن الجوي',
+      'شحن جوي سريع وآمن للبضائع العاجلة وعالية القيمة إلى جميع أنحاء العالم.',
+    ],
+    [
+      'الشحن البحري',
+      'حلول الحاويات الكاملة والجزئية والرورو والبضائع العامة عبر أهم الخطوط التجارية العالمية.',
+    ],
+    ['النقل البري', 'نقل بري محلي وعابر للحدود، بالمركبة المناسبة لكل حمولة.'],
+    [
+      'التخليص الجمركي',
+      'تخليص احترافي لجميع أنواع الشحنات والأنظمة والإقرارات الجمركية.',
+    ],
+    [
+      'المشروعات والبضائع الضخمة',
+      'حلول لوجستية هندسية للبضائع الثقيلة وغير القياسية وشحنات المشروعات.',
+    ],
+    [
+      'التخزين والتوزيع',
+      'تخزين آمن وقابل للتوسّع، مع خدمات القيمة المضافة وإدارة المخزون.',
+    ],
+    [
+      'التأمين على البضائع',
+      'تغطية تأمينية شاملة تحمي قيمة بضائعك طوال رحلة الشحن.',
+    ],
+    [
+      'الخدمات اللوجستية الدفاعية والحكومية',
+      'نقل آمن ومتوافق بالكامل مع اللوائح للمعدات الدفاعية والشحنات الحساسة.',
+    ],
   ],
   networkTag: 'شبكتنا العالمية',
   networkTitle: 'مصر في قلب التجارة العالمية.',
   networkCopy:
     'من مقرنا في مصر، ننسّق الشحن الدولي جوًا وبحرًا وبرًا. أخبرنا بوجهة بضائعك وسنساعدك في تخطيط المسار.',
   networkStats: [
-    { value: 89, prefix: '+', suffix: '', label: 'الدول التي نخدمها' },
-    { value: 95, prefix: '', suffix: '%', label: 'التسليم في الموعد' },
-    { value: 8000, prefix: '+', suffix: '', label: 'الشحنات التي توليناها' },
-    { value: 99, prefix: '+', suffix: '', label: 'عملاء من الشركات' },
+    { value: 89, prefix: '+', suffix: '', label: 'دولة نخدمها' },
+    { value: 95, prefix: '', suffix: '%', label: 'نسبة التسليم في الموعد' },
+    { value: 8000, prefix: '+', suffix: '', label: 'شحنة أنجزناها' },
+    { value: 99, prefix: '+', suffix: '', label: 'عميلًا من الشركات' },
   ],
   networkMapLabel: 'خريطة عالمية بدبابيس حمراء توضح نطاق التغطية',
   industryTag: 'فئات الشحن',
-  industryTitle: 'ماذا نشحن',
+  industryTitle: 'خبرة قطاعية تفهم طبيعة بضائعك',
   industryLearnMore: 'اعرف المزيد',
   industries: [
     'الأعشاب',
@@ -176,56 +318,152 @@ const ar: typeof en = {
     'المستلزمات العسكرية',
     'الأغذية الطازجة',
   ],
+  sectorsIntro:
+    'لكل قطاع طبيعته الخاصة في الشحن. لذلك نصمّم حلولنا وفق المتطلبات واللوائح والجداول الزمنية الخاصة بقطاعك.',
+  sectorsCta: 'استكشف القطاعات',
+  sectorsLabel: 'قطاعات أخرى نخدمها',
+  carouselPrev: 'القطاعات السابقة',
+  carouselNext: 'القطاعات التالية',
+  sectors: [
+    {
+      title: 'السيارات وقطع الغيار',
+      tags: ['رورو', 'حاويات', 'شحن جوي'],
+      text: 'تسليم المركبات والمكونات وقطع الغيار في الوقت المحدد، عبر سفن الرورو أو الحاويات أو الشحن الجوي، لضمان استمرار خطوط الإنتاج ومراكز الخدمة.',
+    },
+    {
+      title: 'الأدوية والرعاية الصحية',
+      tags: ['حساسة للحرارة', 'وثائق رقابية'],
+      text: 'تعامل دقيق ومتوافق مع اللوائح للأدوية والأجهزة والمستلزمات الطبية، مع خيارات للشحنات الحساسة لدرجات الحرارة ووثائق رقابية كاملة.',
+    },
+    {
+      title: 'الإلكترونيات والتكنولوجيا',
+      tags: ['عالية القيمة', 'مؤمَّنة'],
+      text: 'نقل آمن وسريع للأجهزة والمكونات عالية القيمة، مع تأمين مناسب وأقل قدر ممكن من المناولة.',
+    },
+    {
+      title: 'الأثاث والتصميم الداخلي',
+      tags: ['تجميع الشحنات', 'توصيل للباب'],
+      text: 'مناولة احترافية، وتجميع للشحنات، وتوصيل حتى الباب للقطع الكبيرة والحساسة.',
+    },
+    {
+      title: 'الأغذية والمشروبات',
+      tags: ['حاويات مبرّدة', 'شهادات صحية'],
+      text: 'حلول الحاويات المبرّدة والشحن السريع، مع الشهادات الصحية والموافقات التي تتطلبها منتجاتك.',
+    },
+    {
+      title: 'مشروعات الطاقة والصناعة والبنية التحتية',
+      tags: ['بضائع المشروعات', 'بضائع ثقيلة'],
+      text: 'خدمات لوجستية للمشروعات والبضائع الثقيلة في قطاعات الطاقة والإنشاءات والتصنيع.',
+    },
+  ],
   marqueePhrases: [
     'الشحن الدولي',
     'تنسيق الشحن',
     'التوصيل حول العالم',
     'الحلول اللوجستية',
   ],
-  faqTag: 'الأسئلة الشائعة',
-  faqTitle: 'ما تحتاج إلى معرفته قبل الشحن.',
-  faqIntro: 'إجابات سريعة عن خدماتنا والتفاصيل التي تساعدنا على تخطيط شحنتك.',
+  testimonialsTag: 'آراء العملاء',
+  testimonialsTitle: 'موضع ثقة الشركات التي لا تحتمل التأخير',
+  testimonialsPrev: 'الرأي السابق',
+  testimonialsNext: 'الرأي التالي',
+  // محتوى تجريبي: آراء وأسماء افتراضية لأغراض التصميم فقط، ويجب استبدالها
+  // بآراء حقيقية معتمدة من العملاء قبل الإطلاق.
+  testimonials: [
+    {
+      quote:
+        'كانت الجمارك هي المرحلة التي تتعطل عندها شحناتنا. ومع DDP Egypt أصبحت أكثر مراحل الرحلة وضوحًا: عرض سعر واحد، وجهة اتصال واحدة، وتصل البضائع مخلّصة.',
+      name: 'عمر حداد',
+      role: 'رئيس المشتريات',
+      company: 'دلتا للتوريدات الصناعية',
+    },
+    {
+      quote:
+        'الشحنات الحساسة لدرجات الحرارة تحتاج إلى فريق يردّ على الهاتف. أبقتنا DDP Egypt على اطلاع في كل مرحلة، ولم نضطر يومًا إلى التخمين.',
+      name: 'ليلى منصور',
+      role: 'مديرة سلسلة الإمداد',
+      company: 'النيل لتوزيع الأدوية',
+    },
+    {
+      quote:
+        'التكلفة النهائية في عرض السعر هي نفسها التي ظهرت في الفاتورة. لأول مرة أصبحنا نسعّر وارداتنا بثقة.',
+      name: 'كريم فتحي',
+      role: 'مدير العمليات',
+      company: 'القاهرة لقطع غيار السيارات',
+    },
+    {
+      quote:
+        'وصلت القطع الكبيرة والحساسة إلى بابنا دون خدش واحد، وأُنجزت جميع المستندات قبل أن نطلبها.',
+      name: 'هناء سعيد',
+      role: 'مديرة الاستيراد',
+      company: 'مجموعة الإسكندرية للأثاث',
+    },
+    {
+      quote:
+        'نقل بضائع المشروعات الثقيلة يعتمد على التخطيط. فريقهم مسح المسار وأنهى التصاريح والتزم بجدولنا الزمني.',
+      name: 'يوسف رجب',
+      role: 'مدير مشروع',
+      company: 'دلتا لأعمال الطاقة',
+    },
+  ],
+  faqTag: 'أسئلة وأجوبة',
+  faqTitle: 'الأسئلة الشائعة',
+  faqIntro: '',
   faqImageAlt: 'سفينة شحن تحمل البضائع عبر المياه الداكنة',
   faq: [
     [
-      'ما الخدمات اللوجستية التي تقدمونها؟',
-      'ننسّق الشحن الجوي والبحري والبري والتخليص الجمركي والتخزين والتأمين وشحن المشاريع والحمولات الكبيرة.',
+      'ما المقصود بالشحن DDP (التسليم مع سداد الرسوم)؟',
+      'يعني ذلك تسليم الشحنة إلى بابك بعد سداد جميع تكاليف النقل والتخليص الجمركي والرسوم والضرائب. تستلم بضائعك دون التعامل مع شركات النقل أو الجمارك أو أي تكاليف غير متوقعة.',
     ],
     [
-      'ما معنى التسليم شامل الرسوم؟',
-      'في التسليم شامل الرسوم (DDP)، يرتّب البائع التسليم إلى الوجهة المتفق عليها ويتولى التخليص عند الاستيراد والرسوم والضرائب المعمول بها. ويتولى المشتري التفريغ عادةً.',
+      'كيف أختار بين الشحن الجوي والبحري والبري؟',
+      'يتوقف الاختيار على مدى الاستعجال، وقيمة البضائع، وحجمها، والميزانية. فالشحن الجوي هو الأسرع للبضائع العاجلة أو عالية القيمة، والبحري هو الأوفر للكميات الكبيرة، والبري مثالي للمسارات المحلية والإقليمية. وسيرشّح لك فريقنا الوسيلة الأنسب، أو مزيجًا منها، وفق طبيعة شحنتك.',
     ],
     [
-      'هل تتولون الشحنات المتخصصة أو كبيرة الحجم؟',
-      'نعم. أرسل الأبعاد والوزن ومتطلبات المناولة لندرس المسار والتجهيزات والمستندات اللازمة.',
+      'هل يناسب الشحن الجوي جميع أنواع البضائع؟',
+      'يمكن شحن معظم البضائع جوًا، بما في ذلك سريعة التلف والأدوية والإلكترونيات. أما البضائع الخطرة فتُقبل وفق لوائح الاتحاد الدولي للنقل الجوي (IATA) وبشرط التصنيف والتغليف والتوثيق الصحيح، وهو ما نتولاه نيابةً عنك.',
     ],
     [
-      'ما البيانات المطلوبة لعرض السعر؟',
-      'أرسل نقطة الانطلاق والوجهة ووصف البضائع وأبعادها ووزنها وموعد التسليم المطلوب، وأي متطلبات خاصة للمناولة أو التخليص.',
+      'متى يكون الشحن البحري هو الخيار الأفضل؟',
+      'الشحن البحري هو الخيار الأكثر اقتصادية للشحنات الكبيرة أو الثقيلة أو غير العاجلة. ومع خيارات الحاويات الكاملة والجزئية، يناسب جميع الأحجام من دفعات الإنتاج الكاملة إلى الشحنات الصغيرة.',
+    ],
+    [
+      'هل تقدّمون النقل البري للتجارة المحلية والإقليمية؟',
+      'نعم. نغطي جميع الموانئ البحرية والمطارات المصرية للتوصيل المحلي، ونقدّم خدمات النقل البري العابر للحدود إلى الدول المجاورة مع تنسيق جمركي كامل.',
+    ],
+    [
+      'متى سأحصل على عرض السعر؟',
+      'خلال 24 ساعة عمل من استلام تفاصيل شحنتك، وغالبًا في وقت أقرب للمسارات المعتادة.',
     ],
   ],
+  newsletterTitle: 'ابقَ في الصدارة في عالم التجارة الدولية',
+  newsletterText:
+    'مستجدات اللوائح الجمركية، ورؤى حول أسواق الشحن، وإرشادات عملية للمستوردين والمصدّرين، تصلك مباشرة إلى بريدك الإلكتروني.',
+  newsletterLabel: 'بريدك الإلكتروني',
+  newsletterButton: 'اشترك',
+  newsletterSubject: 'الاشتراك في النشرة',
+  newsletterBody:
+    'يُرجى إضافة هذا البريد الإلكتروني إلى النشرة الدورية لـ DDP Egypt: {email}',
   ctaTitleBefore: 'هل أنت مستعد ',
-  ctaTitleHighlight: 'لتطوير أعمالك',
-  ctaTitleAfter: '؟',
-  ctaQuote: 'ابدأ شحنتك',
+  ctaTitleHighlight: 'لدفع أعمالك',
+  ctaTitleAfter: ' إلى الأمام؟',
+  ctaQuote: 'اطلب عرض سعر',
   ctaDescription:
-    'أخبرنا بما تحتاج إلى نقله، وإلى أين، ومتى. سيصمم خبراؤنا الحل المناسب ويرسلون إليك عرض سعر واضحًا شاملًا لجميع التكاليف خلال 24 ساعة عمل.',
+    'أخبرنا بما تريد شحنه، وإلى أين، ومتى. سيصمّم خبراؤنا الحل الأمثل لك ويرسلون إليك عرض سعر واضحًا وشاملًا خلال 24 ساعة عمل.',
   ctaContact: 'تواصل معنا',
   footerLine:
-    'دي دي بي مصر شركة شحن وخدمات لوجستية مقرها القاهرة، تقدم حلول شحن متكاملة بنظام التسليم شامل الرسوم عبر الجو والبحر والبر، مدعومة بخبرة في التخليص الجمركي والتخزين وتأمين البضائع.',
+    'DDP Egypt شركة شحن دولي وخدمات لوجستية مقرّها القاهرة، تقدّم حلول شحن متكاملة من الباب إلى الباب شاملة الرسوم الجمركية، جوًا وبحرًا وبرًا، مدعومة بخبرة متخصصة في التخليص الجمركي والتخزين والتأمين على البضائع.',
   footerExplore: 'استكشف',
-  footerQuickLinks: 'روابط سريعة',
+  footerQuickLinks: 'الشركة',
   footerServices: 'الخدمات',
-  footerContact: 'معلومات التواصل',
-  footerHours: 'من الأحد إلى الخميس، من ٩:٠٠ صباحًا إلى ٦:٠٠ مساءً',
+  footerContact: 'تواصل معنا',
   footerLegalLabel: 'روابط قانونية',
   privacyPolicy: 'سياسة الخصوصية',
   termsAndConditions: 'الشروط والأحكام',
   footerSocial: 'وسائل التواصل الاجتماعي',
-  footerLinkedIn: 'دي دي بي مصر على لينكدإن',
+  footerLinkedIn: 'DDP Egypt على لينكدإن',
   scrollToTop: 'العودة إلى الأعلى',
-  address: 'القاهرة، مصر',
-  rights: 'دي دي بي مصر. جميع الحقوق محفوظة.',
+  address: 'القاهرة، جمهورية مصر العربية',
+  rights: 'DDP Egypt. جميع الحقوق محفوظة.',
   close: 'إغلاق',
   quoteTitle: 'أخبرنا عن شحنتك.',
   quoteIntro:
