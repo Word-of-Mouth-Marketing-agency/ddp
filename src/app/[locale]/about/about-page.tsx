@@ -7,6 +7,24 @@ import { FooterScrollToTop } from '@/components/home/footer-controls';
 import { HomeMotion } from '@/components/home/motion';
 import { ClosingCta } from '@/components/home/closing-cta';
 import { homeCopy } from '@/components/home/content';
+import {
+  Eye,
+  Lightbulb,
+  Scale,
+  ShieldCheck,
+  Target,
+  Users,
+  type LucideIcon,
+} from 'lucide-react';
+
+const valueIcons: readonly LucideIcon[] = [
+  ShieldCheck,
+  Eye,
+  Scale,
+  Lightbulb,
+  Users,
+  Target,
+];
 
 const copy = {
   en: {
@@ -146,12 +164,13 @@ export default function AboutPage({ locale }: { locale: 'en' | 'ar' }) {
               />
             </div>
             <div className="interior-copy">
-              <p className="eyebrow" data-reveal>
-                {text.storyTitle}
-              </p>
               <h2 data-reveal>{text.storyTitle}</h2>
-              {text.story.map((paragraph) => (
-                <p className="body-copy" data-reveal key={paragraph}>
+              {text.story.map((paragraph, i) => (
+                <p
+                  className={i === 0 ? 'body-copy story-lead' : 'body-copy'}
+                  data-reveal
+                  key={paragraph}
+                >
                   {paragraph}
                 </p>
               ))}
@@ -160,43 +179,46 @@ export default function AboutPage({ locale }: { locale: 'en' | 'ar' }) {
         </section>
         <section className="interior-purpose" data-reveal-group>
           <div className="wrap purpose-grid">
-            <article data-reveal>
-              <span className="purpose-index">01</span>
-              <h2>{text.missionTitle}</h2>
-              <p className="body-copy">{text.mission}</p>
-            </article>
-            <article data-reveal>
-              <span className="purpose-index">02</span>
-              <h2>{text.visionTitle}</h2>
-              <p className="body-copy">{text.vision}</p>
-            </article>
+            {[
+              [Target, text.missionTitle, text.mission],
+              [Eye, text.visionTitle, text.vision],
+            ].map(([Icon, title, body], i) => {
+              const PurposeIcon = Icon as LucideIcon;
+              return (
+                <article data-reveal key={String(title)}>
+                  <span className="purpose-icon">
+                    <PurposeIcon aria-hidden="true" strokeWidth={1.6} />
+                  </span>
+                  <span className="purpose-index">0{i + 1}</span>
+                  <h2>{String(title)}</h2>
+                  <p className="body-copy">{String(body)}</p>
+                </article>
+              );
+            })}
           </div>
         </section>
         <section className="interior-values" data-reveal-group>
           <div className="wrap">
-            <p className="eyebrow" data-reveal>
-              {locale === 'ar' ? 'ما نؤمن به' : 'What guides us'}
-            </p>
             <h2 data-reveal>{text.valuesTitle}</h2>
             <div className="values-grid">
-              {text.values.map(([title, body], i) => (
-                <article data-reveal key={title}>
-                  <span className="purpose-index">0{i + 1}</span>
-                  <h3>{title}</h3>
-                  <p className="body-copy">{body}</p>
-                </article>
-              ))}
+              {text.values.map(([title, body], i) => {
+                const ValueIcon = valueIcons[i % valueIcons.length];
+                return (
+                  <article data-reveal key={title}>
+                    <span className="value-icon">
+                      <ValueIcon aria-hidden="true" strokeWidth={1.6} />
+                    </span>
+                    <h3>{title}</h3>
+                    <p className="body-copy">{body}</p>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
         <section className="interior-apart" data-reveal-group>
           <div className="wrap apart-grid">
-            <div>
-              <p className="eyebrow" data-reveal>
-                {locale === 'ar' ? 'ما يميزنا' : 'What sets us apart'}
-              </p>
-              <h2 data-reveal>{text.apartTitle}</h2>
-            </div>
+            <h2 data-reveal>{text.apartTitle}</h2>
             <p className="body-copy" data-reveal>
               {text.apart}
             </p>

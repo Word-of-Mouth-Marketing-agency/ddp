@@ -51,17 +51,25 @@ export default function IndustriesPage({ locale }: { locale: 'en' | 'ar' }) {
             <p data-reveal>{text.description}</p>
           </div>
         </section>
+        <nav className="industry-jump wrap" aria-label={text.title}>
+          {text.stories.map((industry, index) => (
+            <a href={`#sector-${index + 1}`} key={industry.title}>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              {industry.title}
+            </a>
+          ))}
+        </nav>
         <div className="industry-stories">
           {text.stories.map((industry, index) => (
             <section
+              id={`sector-${index + 1}`}
               className={`industry-story ${index % 2 === 0 ? 'industry-story-paper' : 'industry-story-dark'}`}
               key={industry.title}
             >
               <div className="wrap industry-story-grid" data-reveal-group>
                 <div className="industry-story-copy">
-                  <p className="industry-number" data-reveal>
-                    {String(index + 1).padStart(2, '0')}{' '}
-                    <span>{text.label}</span>
+                  <p className="industry-number" data-reveal aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
                   </p>
                   <h2 data-reveal>{industry.title}</h2>
                   <p className="industry-description" data-reveal>

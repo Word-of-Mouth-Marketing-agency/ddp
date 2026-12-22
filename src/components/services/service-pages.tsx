@@ -113,7 +113,7 @@ function ServiceCard({
   const text = overviewCopy[locale];
   return (
     <article
-      className="services-overview-card"
+      className={`services-overview-card${index === 0 ? ' is-featured' : ''}`}
       data-reveal
       data-reveal-stagger-index={index % 3}
     >

@@ -52,12 +52,6 @@ export default function InsightsPage({ locale }: { locale: 'en' | 'ar' }) {
           </div>
         </section>
         <section className="wrap insights-listing" aria-label={text.title}>
-          <div className="insights-heading" data-reveal-group>
-            <p className="eyebrow" data-reveal>
-              {text.label}
-            </p>
-            <h2 data-reveal>{text.title}</h2>
-          </div>
           <div className="insights-grid" data-reveal-group>
             {text.topics.map((topic, index) => (
               <article

@@ -5,6 +5,7 @@ import { Footer } from '@/components/home/homepage';
 import { Header } from '@/components/home/controls';
 import { HomeMotion } from '@/components/home/motion';
 import { FooterScrollToTop } from '@/components/home/footer-controls';
+import { ClosingCta } from '@/components/home/closing-cta';
 import { homeCopy, contactEmail } from '@/components/home/content';
 
 const translations = {
@@ -194,9 +195,6 @@ export default function ContactPage({ locale }: { locale: 'en' | 'ar' }) {
             </form>
           </div>
           <aside className="contact-panel" data-reveal>
-            <p className="eyebrow">
-              {locale === 'ar' ? 'نحن هنا لمساعدتك' : 'Here to help'}
-            </p>
             <h2>{text.team}</h2>
             <div className="contact-details">
               <a href={`mailto:${contactEmail}`}>
@@ -215,6 +213,7 @@ export default function ContactPage({ locale }: { locale: 'en' | 'ar' }) {
           </aside>
         </section>
       </main>
+      <ClosingCta copy={copy} locale={locale} />
       <Footer copy={copy} locale={locale} />
       <FooterScrollToTop label={copy.scrollToTop} />
       <HomeMotion />
