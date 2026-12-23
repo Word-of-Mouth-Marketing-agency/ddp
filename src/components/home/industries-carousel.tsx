@@ -1,34 +1,8 @@
 'use client';
 
-import {
-  ArrowUpRight,
-  Car,
-  ChevronLeft,
-  ChevronRight,
-  Cpu,
-  Factory,
-  Pill,
-  Sofa,
-  Utensils,
-  type LucideIcon,
-} from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { IndustryCard, type Sector } from './industry-card';
 import { useSnapCarousel } from './use-snap-carousel';
-
-type Sector = {
-  readonly title: string;
-  readonly text: string;
-  readonly tags: readonly string[];
-};
-
-// Order matches `sectors` in content.ts.
-const sectorIcons: readonly LucideIcon[] = [
-  Car,
-  Pill,
-  Cpu,
-  Sofa,
-  Utensils,
-  Factory,
-];
 
 export function IndustriesCarousel({
   sectors,
@@ -84,33 +58,14 @@ export function IndustriesCarousel({
         data-at-start={atStart}
         data-at-end={atEnd}
       >
-        {sectors.map((sector, index) => {
-          const Icon = sectorIcons[index % sectorIcons.length];
-          return (
-            <li className="industry-slide" key={sector.title}>
-              {/* Oversized outline of the same icon, cropped by the card */}
-              <Icon
-                className="industry-slide-mark"
-                strokeWidth={0.6}
-                aria-hidden="true"
-                focusable="false"
-              />
-              <Icon
-                className="industry-slide-icon"
-                strokeWidth={1.4}
-                aria-hidden="true"
-                focusable="false"
-              />
-              <h3>{sector.title}</h3>
-              <p>{sector.text}</p>
-              <ul className="industry-slide-tags">
-                {sector.tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
-                ))}
-              </ul>
-            </li>
-          );
-        })}
+        {sectors.map((sector, index) => (
+          <IndustryCard
+            key={sector.title}
+            sector={sector}
+            index={index}
+            compact
+          />
+        ))}
       </ul>
     </div>
   );

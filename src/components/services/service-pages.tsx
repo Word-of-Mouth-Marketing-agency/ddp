@@ -2,9 +2,10 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDownLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Footer } from '@/components/home/homepage';
 import { ClosingCta } from '@/components/home/closing-cta';
+import { PageTitle } from '@/components/home/page-title';
 import { Header } from '@/components/home/controls';
 import { HomeMotion } from '@/components/home/motion';
 import { FooterScrollToTop } from '@/components/home/footer-controls';
@@ -52,29 +53,14 @@ export function ServicesOverview({ locale }: { locale: Locale }) {
   return (
     <ServiceFrame locale={locale}>
       <main id="services-main" className="services-main" tabIndex={-1}>
-        <section className="services-hero" aria-labelledby="services-title">
-          <div className="services-hero-image" aria-hidden="true">
-            <Image
-              src="/assets/images/hero.webp"
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-            />
-          </div>
-          <div className="services-hero-shade" aria-hidden="true" />
-          <div className="wrap services-hero-content" data-reveal-group>
-            <p className="services-eyebrow" data-reveal>
-              {text.label}
-            </p>
-            <h1 id="services-title" data-reveal>
-              {text.title}
-            </h1>
-            <p className="services-lede" data-reveal>
-              {text.subtitle}
-            </p>
-          </div>
-        </section>
+        <PageTitle
+          locale={locale}
+          id="services-title"
+          eyebrow={text.label}
+          title={text.title}
+          lead={text.subtitle}
+          crumbs={[{ label: homeCopy[locale].nav[2] }]}
+        />
         <section
           className="wrap services-overview-section"
           aria-labelledby="services-overview-title"
@@ -176,45 +162,37 @@ export function ServiceDetail({
         className="services-main service-detail-main"
         tabIndex={-1}
       >
-        <section
-          className="service-detail-hero"
-          aria-labelledby="service-detail-title"
-        >
-          <div className="wrap service-detail-hero-grid">
-            <div className="service-detail-heading" data-reveal-group>
-              <Link href={`/${locale}/services`} className="service-back-link">
-                <ArrowDownLeft aria-hidden="true" size={16} />
-                {labels.back}
-              </Link>
-              <p className="services-eyebrow" data-reveal>
-                {locale === 'ar' ? 'حلولنا' : 'Our services'}
-              </p>
-              <h1 id="service-detail-title" data-reveal>
-                {service.title[locale]}
-              </h1>
-              <p className="services-lede" data-reveal>
-                {service.subtitle[locale]}
-              </p>
-              <Link
-                className="button service-detail-cta"
-                href={`/${locale}/contact#quote-form`}
-                data-reveal
-              >
-                {labels.quote}
-                <ArrowUpRight aria-hidden="true" size={18} />
-              </Link>
-            </div>
-            <div className="service-detail-art" data-reveal>
+        <PageTitle
+          locale={locale}
+          id="service-detail-title"
+          eyebrow={locale === 'ar' ? 'حلولنا' : 'Our services'}
+          title={service.title[locale]}
+          lead={service.subtitle[locale]}
+          crumbs={[
+            { label: homeCopy[locale].nav[2], href: `/${locale}/services` },
+            { label: service.title[locale] },
+          ]}
+          actions={
+            <Link
+              className="button button-red service-detail-cta"
+              href={`/${locale}/contact#quote-form`}
+            >
+              {labels.quote}
+              <ArrowUpRight aria-hidden="true" size={18} />
+            </Link>
+          }
+          aside={
+            <div className="service-detail-art">
               <Image
                 src={`/assets/images/${service.image}`}
                 alt=""
                 fill
                 priority
-                sizes="(max-width: 800px) 90vw, 48vw"
+                sizes="(max-width: 800px) 90vw, 40vw"
               />
             </div>
-          </div>
-        </section>
+          }
+        />
         <section className="wrap service-detail-body">
           <section className="service-overview-block" data-reveal-group>
             <p className="services-eyebrow" data-reveal>

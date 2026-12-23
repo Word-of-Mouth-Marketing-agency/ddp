@@ -2,6 +2,7 @@
 
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { Footer } from '@/components/home/homepage';
+import { PageTitle } from '@/components/home/page-title';
 import { Header } from '@/components/home/controls';
 import { HomeMotion } from '@/components/home/motion';
 import { FooterScrollToTop } from '@/components/home/footer-controls';
@@ -96,18 +97,14 @@ export default function ContactPage({ locale }: { locale: 'en' | 'ar' }) {
         locale={locale}
       />
       <main id="main-content" tabIndex={-1}>
-        <section className="contact-hero" data-reveal-group>
-          <div className="contact-hero-image" aria-hidden="true" />
-          <div className="wrap contact-hero-copy">
-            <p className="eyebrow" data-reveal>
-              {locale === 'ar' ? 'تواصل معنا' : 'Contact DDP Egypt'}
-            </p>
-            <h1 data-reveal>{text.title}</h1>
-            <p className="contact-hero-intro" data-reveal>
-              {text.intro}
-            </p>
-          </div>
-        </section>
+        <PageTitle
+          locale={locale}
+          id="contact-title"
+          eyebrow={locale === 'ar' ? 'تواصل معنا' : 'Contact DDP Egypt'}
+          title={text.title}
+          lead={text.intro}
+          crumbs={[{ label: copy.nav[4] }]}
+        />
         <section
           className="contact-main wrap"
           id="quote-form"

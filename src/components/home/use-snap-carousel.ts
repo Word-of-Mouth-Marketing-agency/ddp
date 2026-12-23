@@ -1,15 +1,31 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 /**
  * Scroll-snap carousel behaviour shared by the homepage carousels.
  * Attach `trackRef` to the scrolling list; its children are the slides.
+ *
+ * Pass `autoplayMs` to advance one slide on an interval. Autoplay loops back
+ * to the first slide, and holds while the pointer or focus is inside the
+ * element marked `data-carousel-scope`, while the carousel is off screen or the
+ * tab is hidden, and always under `prefers-reduced-motion`. `togglePlay` lets
+ * the user stop it for good.
  */
-export function useSnapCarousel() {
+export function useSnapCarousel(autoplayMs?: number) {
   const trackRef = useRef<HTMLUListElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
+  const atEndRef = useRef(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReduceMotion(query.matches);
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
 
   // Watch the first and last slides so the buttons disable at each end.
   useEffect(() => {
@@ -25,7 +41,10 @@ export function useSnapCarousel() {
         entries.forEach((entry) => {
           const fullyVisible = entry.intersectionRatio > 0.96;
           if (entry.target === first) setAtStart(fullyVisible);
-          if (entry.target === last) setAtEnd(fullyVisible);
+          if (entry.target === last) {
+            atEndRef.current = fullyVisible;
+            setAtEnd(fullyVisible);
+          }
         });
       },
       { root: track, threshold: [0, 0.96, 1] },
@@ -37,7 +56,7 @@ export function useSnapCarousel() {
 
   // Step one slide and land exactly on its leading edge, so the target always
   // matches a scroll-snap point (and rapid clicks don't drift).
-  const scrollBySlide = (direction: 1 | -1) => {
+  const scrollBySlide = useCallback((direction: 1 | -1) => {
     const track = trackRef.current;
     if (!track) return;
     const slides = Array.from(track.children) as HTMLElement[];
@@ -61,14 +80,64 @@ export function useSnapCarousel() {
     );
     // scrollLeft runs negative in RTL, so convert the logical distance.
     const delta = offsets[target] * (rtl ? -1 : 1);
-    const reduceMotion = window.matchMedia(
+    const reduce = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches;
     track.scrollTo({
       left: track.scrollLeft + delta,
-      behavior: reduceMotion ? 'auto' : 'smooth',
+      behavior: reduce ? 'auto' : 'smooth',
     });
-  };
+  }, []);
 
-  return { trackRef, atStart, atEnd, scrollBySlide };
+  // Autoplay.
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!autoplayMs || reduceMotion || !track) return;
+    const scope = track.closest<HTMLElement>('[data-carousel-scope]') ?? track;
+    let hovering = false;
+    let focused = false;
+    let visible = true;
+
+    const enter = () => (hovering = true);
+    const leave = () => (hovering = false);
+    const focusIn = () => (focused = true);
+    const focusOut = () => (focused = false);
+    scope.addEventListener('pointerenter', enter);
+    scope.addEventListener('pointerleave', leave);
+    scope.addEventListener('focusin', focusIn);
+    scope.addEventListener('focusout', focusOut);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(scope);
+
+    const id = window.setInterval(() => {
+      if (hovering || focused || !visible || document.hidden) return;
+      if (atEndRef.current) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        scrollBySlide(1);
+      }
+    }, autoplayMs);
+
+    return () => {
+      window.clearInterval(id);
+      observer.disconnect();
+      scope.removeEventListener('pointerenter', enter);
+      scope.removeEventListener('pointerleave', leave);
+      scope.removeEventListener('focusin', focusIn);
+      scope.removeEventListener('focusout', focusOut);
+    };
+  }, [autoplayMs, reduceMotion, scrollBySlide]);
+
+  return {
+    trackRef,
+    atStart,
+    atEnd,
+    scrollBySlide,
+  };
 }

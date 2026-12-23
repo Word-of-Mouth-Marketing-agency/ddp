@@ -1,5 +1,6 @@
 const en = {
   nav: ['Home', 'About Us', 'Services', 'Industries', 'Contact Us', 'Insights'],
+  careers: 'Careers',
   skip: 'Skip to content',
   menu: 'Menu',
   quote: 'Request a Quote',
@@ -85,6 +86,10 @@ const en = {
   sectorsLabel: 'More industries we serve',
   carouselPrev: 'Previous industries',
   carouselNext: 'Next industries',
+  carouselPause: 'Pause auto-scroll',
+  carouselPlay: 'Resume auto-scroll',
+  servicesPrev: 'Previous services',
+  servicesNext: 'Next services',
   sectors: [
     {
       title: 'Automotive & Spare Parts',
@@ -243,6 +248,7 @@ const ar: typeof en = {
     'تواصل معنا',
     'رؤى ومقالات',
   ],
+  careers: 'الوظائف',
   skip: 'انتقل إلى المحتوى',
   menu: 'القائمة',
   quote: 'اطلب عرض سعر',
@@ -324,6 +330,10 @@ const ar: typeof en = {
   sectorsLabel: 'قطاعات أخرى نخدمها',
   carouselPrev: 'القطاعات السابقة',
   carouselNext: 'القطاعات التالية',
+  carouselPause: 'إيقاف التمرير التلقائي',
+  carouselPlay: 'استئناف التمرير التلقائي',
+  servicesPrev: 'الخدمات السابقة',
+  servicesNext: 'الخدمات التالية',
   sectors: [
     {
       title: 'السيارات وقطع الغيار',
@@ -482,4 +492,4 @@ export const navigation = [
   '#industries',
   '#contact',
 ];
-export const headerNavigation = [0, 1, 2, 3, 5, 4] as const;
+export const headerNavigation = [0, 1, 2, 3, 5, 6, 4] as const;

@@ -17,6 +17,7 @@ import { HomeMotion } from './motion';
 import { HomepageAdditions } from './homepage-additions';
 import { AboutCarousel } from './about-carousel';
 import { IndustriesCarousel } from './industries-carousel';
+import { ServicesCarousel } from './services-carousel';
 import { Newsletter } from './newsletter';
 import { Testimonials } from './testimonials';
 import { services as servicePages } from '@/components/services/content';
@@ -289,53 +290,56 @@ function Services({ copy }: { copy: HomeCopy }) {
           <Heading label={copy.servicesTag} title={copy.servicesTitle} />
           <p className="body-copy">{copy.servicesIntro}</p>
         </div>
-        <div className="service-grid" data-reveal-group>
-          {/* DDP Door-to-Door (index 0) is listed in the footer only. */}
-          {copy.services.slice(1).map(([title, text], offset) => {
-            const serviceIndex = offset + 1;
+        <ServicesCarousel
+          label={copy.servicesTitle}
+          prevLabel={copy.servicesPrev}
+          nextLabel={copy.servicesNext}
+        >
+          {copy.services.map(([title, text], serviceIndex) => {
             return (
-              <article
-                className="service-card"
-                data-reveal
-                data-reveal-start="top 92%"
-                data-reveal-stagger-index={offset % 4}
+              <li
+                className="service-slide"
                 key={servicePages[serviceIndex]?.slug ?? title}
-                id={`service-${serviceIndex}`}
               >
-                <div className="service-artwork" aria-hidden="true">
-                  <div className="service-object">
-                    <Photo
-                      name={serviceImages[serviceIndex]}
-                      sizes="(max-width: 560px) 88vw, (max-width: 1199px) 42vw, 30vw"
-                    />
+                <article
+                  className="service-card"
+                  id={`service-${serviceIndex}`}
+                >
+                  <div className="service-artwork" aria-hidden="true">
+                    <div className="service-object">
+                      <Photo
+                        name={serviceImages[serviceIndex]}
+                        sizes="(max-width: 560px) 88vw, (max-width: 1199px) 42vw, 30vw"
+                      />
+                    </div>
                   </div>
-                </div>
-                <div className="service-content">
-                  <div className="service-card-copy">
-                    <h3>{title}</h3>
-                    <p>{text}</p>
+                  <div className="service-content">
+                    <div className="service-card-copy">
+                      <h3>{title}</h3>
+                      <p>{text}</p>
+                    </div>
+                    <a
+                      className="service-link"
+                      href={`mailto:${contactEmail}`}
+                      data-open-quote
+                      aria-haspopup="dialog"
+                      data-quote-service={title}
+                      aria-label={`${copy.quote} · ${title}`}
+                    >
+                      <ArrowUpRight
+                        className="ui-icon ui-icon-directional"
+                        aria-hidden="true"
+                        focusable="false"
+                        size={18}
+                        strokeWidth={1.8}
+                      />
+                    </a>
                   </div>
-                  <a
-                    className="service-link"
-                    href={`mailto:${contactEmail}`}
-                    data-open-quote
-                    aria-haspopup="dialog"
-                    data-quote-service={title}
-                    aria-label={`${copy.quote} · ${title}`}
-                  >
-                    <ArrowUpRight
-                      className="ui-icon ui-icon-directional"
-                      aria-hidden="true"
-                      focusable="false"
-                      size={18}
-                      strokeWidth={1.8}
-                    />
-                  </a>
-                </div>
-              </article>
+                </article>
+              </li>
             );
           })}
-        </div>
+        </ServicesCarousel>
       </div>
     </section>
   );
@@ -552,6 +556,7 @@ const footerCompanyLinks = [
   { index: 1, path: 'about/' },
   { index: 3, path: 'industries/' },
   { index: 5, path: 'insights/' },
+  { index: 6, path: 'careers/' },
   { index: 4, path: 'contact/' },
 ] as const;
 
@@ -601,7 +606,9 @@ export function Footer({
             <ul>
               {footerCompanyLinks.map(({ index, path }) => (
                 <li key={path || 'home'}>
-                  <a href={`/${locale}/${path}`}>{copy.nav[index]}</a>
+                  <a href={`/${locale}/${path}`}>
+                    {index === 6 ? copy.careers : copy.nav[index]}
+                  </a>
                 </li>
               ))}
             </ul>

@@ -3433,3 +3433,488 @@ html[dir='rtl'] .testimonial-mark {
     position: static;
   }
 }
+
+/* compact desktop header with solid surfaces */
+@media (min-width: 1101px) {
+  .header-inner {
+    height: 72px;
+  }
+  .brand-mark {
+    width: 108px;
+    height: 54px;
+  }
+  .site-nav {
+    padding: 4px;
+    border-color: #ffffff1a;
+    background: #1b242b;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 10px 28px -14px rgb(0 0 0 / 70%);
+  }
+  .site-nav :is(a, button) {
+    padding: 9px clamp(8px, 0.8vw, 13px);
+    font-size: 0.85rem;
+  }
+  .site-nav [aria-current]::after {
+    inset-inline: 12px;
+    inset-block-end: 3px;
+  }
+  .site-header[data-scrolled='true'] {
+    background-color: #1b242b;
+  }
+  .header-quote .button {
+    min-height: 40px;
+    padding-block: 8px;
+    padding-inline: 18px;
+    font-size: 0.85rem;
+  }
+  .language-trigger {
+    min-height: 32px;
+    font-size: 0.74rem;
+  }
+}
+
+/* seven nav items: tighten between the burger breakpoint and wide desktop */
+@media (min-width: 1101px) and (max-width: 1279px) {
+  .header-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+  .site-nav {
+    gap: 0;
+    padding: 4px;
+  }
+  .site-nav :is(a, button) {
+    padding: 9px 7px;
+    font-size: 0.8rem;
+  }
+  .site-nav .nav-trigger {
+    gap: 3px;
+  }
+  .header-quote .button {
+    padding-inline: 14px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ---------- Interior page title band (plain light, compact) ---------- */
+.ddp-home:has(.page-title) .site-header {
+  background-color: #1b242b;
+}
+.page-title {
+  position: relative;
+  padding-block: calc(72px + clamp(26px, 3.6vw, 48px)) clamp(34px, 4vw, 54px);
+  border-block-end: 1px solid #dedad2;
+  background: #f4f1eb;
+  color: #171e22;
+}
+.page-title::after {
+  content: '';
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline-start: 0;
+  width: min(220px, 36%);
+  height: 3px;
+  background: #d52031;
+}
+.page-title-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+}
+.page-title.has-aside .page-title-inner {
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 360px);
+}
+.page-title-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 22px;
+  color: #6a7176;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.page-title-crumbs > span::before {
+  content: '/';
+  margin-inline-end: 8px;
+  color: #b9b4a9;
+}
+.page-title-crumbs a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.page-title-crumbs a:hover {
+  color: #d52031;
+}
+.page-title-crumbs [aria-current] {
+  color: #171e22;
+}
+.page-title-eyebrow {
+  margin: 0 0 10px;
+  color: #d52031;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+html[dir='rtl'] .page-title-eyebrow {
+  letter-spacing: 0;
+}
+.page-title h1 {
+  max-width: 26ch;
+  margin: 0;
+  color: #12181c;
+  font-size: clamp(1.9rem, 3.3vw, 2.9rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.page-title-lead {
+  max-width: 62ch;
+  margin: 16px 0 0;
+  color: #4a5257;
+  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+  line-height: 1.7;
+}
+.page-title-actions {
+  margin-top: 24px;
+}
+.page-title-actions .service-detail-cta {
+  margin: 0;
+}
+.page-title-aside .service-detail-art {
+  height: clamp(190px, 22vw, 260px);
+  padding: 0;
+  border: 1px solid #dedad2;
+  border-radius: 20px;
+  background: #1b242b;
+}
+.page-title-aside .service-detail-art img {
+  padding: 14px;
+}
+@media (max-width: 800px) {
+  .page-title {
+    padding-block-start: 104px;
+  }
+  .page-title.has-aside .page-title-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* DDP Door-to-Door: wide featured card above the 4-column grid */
+.service-card.is-featured {
+  grid-column: 1 / -1;
+  min-height: clamp(260px, 24vw, 340px);
+  grid-template-rows: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(12px, 3vw, 48px);
+  align-items: stretch;
+}
+.service-card.is-featured .service-content {
+  order: -1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+  padding: clamp(14px, 2.4vw, 40px);
+}
+.service-card.is-featured h3 {
+  max-width: 20ch;
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+  line-height: 1.12;
+}
+.service-card.is-featured .service-card-copy p {
+  max-width: 48ch;
+  font-size: 1rem;
+}
+.service-card.is-featured .service-artwork {
+  min-height: 200px;
+}
+@media (max-width: 760px) {
+  .service-card.is-featured {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 220px auto;
+  }
+  .service-card.is-featured .service-content {
+    order: 0;
+    padding: 6px 4px 8px;
+  }
+}
+
+/* ---------- Services carousel (auto-scroll, snap) ---------- */
+.service-carousel {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.service-carousel-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.service-track {
+  --slide-gap: clamp(14px, 1.4vw, 20px);
+  display: grid;
+  grid-auto-columns: calc((100% - 3 * var(--slide-gap)) / 4);
+  grid-auto-flow: column;
+  column-gap: var(--slide-gap);
+  margin: 0;
+  padding: 2px 0 6px;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.service-track::-webkit-scrollbar {
+  display: none;
+}
+.service-track:focus-visible {
+  outline: 2px solid var(--color-brand-red);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+.service-slide {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.service-slide > .service-card {
+  height: 100%;
+}
+@media (max-width: 1199px) {
+  .service-track {
+    grid-auto-columns: calc((100% - var(--slide-gap)) / 2.15);
+  }
+}
+@media (max-width: 560px) {
+  .service-track {
+    grid-auto-columns: 84%;
+  }
+}
+
+/* ---------- Careers page ---------- */
+.careers-perks {
+  padding-block: clamp(56px, 7vw, 100px) clamp(24px, 3vw, 40px);
+}
+.careers-perks h2,
+.careers-apply-intro h2 {
+  margin: 0;
+  color: var(--paper);
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.careers-perk-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+  margin-top: 36px;
+}
+.careers-perk {
+  padding: clamp(22px, 2.4vw, 32px);
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: var(--radius-card);
+  background: #182026;
+  transition: border-color 0.25s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .careers-perk:hover {
+    border-color: rgb(213 32 49 / 45%);
+  }
+}
+.careers-perk-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 14px;
+  background: rgb(16 21 24 / 60%);
+  color: #ff5a67;
+}
+.careers-perk-icon svg {
+  width: 24px;
+  height: 24px;
+}
+.careers-perk h3 {
+  margin: 22px 0 10px;
+  color: var(--paper);
+  font-size: 1.2rem;
+}
+.careers-perk p {
+  margin: 0;
+  color: var(--soft);
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+.careers-apply {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 72px);
+  padding-block: clamp(48px, 6vw, 90px) clamp(64px, 8vw, 112px);
+}
+.careers-apply-intro {
+  position: sticky;
+  inset-block-start: 110px;
+}
+.careers-apply-intro p {
+  margin: 18px 0 0;
+  max-width: 46ch;
+  color: var(--soft);
+  line-height: 1.75;
+}
+.careers-apply-intro h3 {
+  margin: 34px 0 14px;
+  color: var(--paper);
+  font-size: 1.05rem;
+}
+.careers-apply-intro ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.careers-apply-intro li {
+  padding: 8px 14px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 999px;
+  color: #d5d3cd;
+  font-size: 0.86rem;
+}
+.careers-form .contact-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.careers-form-note {
+  margin: 16px 0 0;
+  color: var(--soft);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+@media (max-width: 1100px) {
+  .careers-perk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .careers-apply {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .careers-apply-intro {
+    position: static;
+  }
+}
+@media (max-width: 560px) {
+  .careers-perk-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Carousel side arrows ---------- */
+.carousel-frame {
+  position: relative;
+  min-width: 0;
+}
+.carousel-arrow {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 50%;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 50%;
+  background: #1b242b;
+  color: var(--paper);
+  box-shadow: 0 10px 28px -8px rgb(0 0 0 / 70%);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease,
+    transform 0.16s ease-out;
+}
+.carousel-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+.carousel-arrow-prev {
+  inset-inline-start: -23px;
+}
+.carousel-arrow-next {
+  inset-inline-end: -23px;
+}
+html[dir='rtl'] .carousel-arrow svg {
+  transform: scaleX(-1);
+}
+.carousel-arrow:not(:disabled):active {
+  transform: translateY(-50%) scale(0.95);
+}
+.carousel-arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .carousel-arrow:not(:disabled):hover {
+    border-color: var(--color-brand-red);
+    background: var(--color-brand-red);
+  }
+}
+@media (max-width: 1280px) {
+  .carousel-arrow-prev {
+    inset-inline-start: 8px;
+  }
+  .carousel-arrow-next {
+    inset-inline-end: 8px;
+  }
+}
+@media (max-width: 560px) {
+  .carousel-arrow {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Industries: compact homepage card vs. full page card */
+.industry-slide-compact {
+  min-height: clamp(220px, 18vw, 260px);
+}
+.industry-slide-compact h3 {
+  margin-block: clamp(28px, 3vw, 40px) 16px;
+}
+.industry-page-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.industry-page-grid > .industry-slide {
+  scroll-margin-top: 96px;
+}
+.industry-page-grid > .industry-slide:target {
+  border-color: rgb(213 32 49 / 70%);
+}
+@media (max-width: 1100px) {
+  .industry-page-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .industry-page-grid {
+    grid-template-columns: 1fr;
+  }
+}

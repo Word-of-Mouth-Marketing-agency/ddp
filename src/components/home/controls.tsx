@@ -45,7 +45,9 @@ const navHref = (index: number, locale: 'en' | 'ar') =>
           ? `/${locale}/industries`
           : index === 5
             ? `/${locale}/insights`
-            : `/${locale}/contact`;
+            : index === 6
+              ? `/${locale}/careers`
+              : `/${locale}/contact`;
 
 type PanelKind = 'services' | 'industries' | 'contact';
 const navPanelKind = (index: number): PanelKind | null =>
@@ -323,7 +325,7 @@ export function Header({
               />
             ) : (
               <Link key={index} href={href}>
-                {copy.nav[index]}
+                {index === 6 ? homeCopy[locale].careers : copy.nav[index]}
               </Link>
             );
           })}
@@ -558,13 +560,13 @@ export function Header({
                   {copy.nav[index]}
                 </Link>
               ) : (
-                <button
+                <Link
                   key={index}
-                  type="button"
+                  href={`/${locale}/careers`}
                   onClick={() => closeMobileMenu()}
                 >
-                  {copy.nav[index]}
-                </button>
+                  {homeCopy[locale].careers}
+                </Link>
               ),
             )}
           </nav>

@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { Footer } from '@/components/home/homepage';
 import { ClosingCta } from '@/components/home/closing-cta';
+import { PageTitle } from '@/components/home/page-title';
 import { Header } from '@/components/home/controls';
 import { HomeMotion } from '@/components/home/motion';
 import { FooterScrollToTop } from '@/components/home/footer-controls';
@@ -29,51 +30,30 @@ export default function InsightsPage({ locale }: { locale: 'en' | 'ar' }) {
         locale={locale}
       />
       <main id="insights-main" tabIndex={-1}>
-        <section
-          className="editorial-hero insights-hero"
-          aria-labelledby="insights-title"
-        >
-          <Image
-            src="/assets/images/sea.webp"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-          />
-          <div className="editorial-hero-overlay" aria-hidden="true" />
-          <div className="wrap editorial-hero-copy" data-reveal-group>
-            <p className="eyebrow" data-reveal>
-              {text.label}
-            </p>
-            <h1 id="insights-title" data-reveal>
-              {text.title}
-            </h1>
-            <p data-reveal>{text.description}</p>
-          </div>
-        </section>
+        <PageTitle
+          locale={locale}
+          id="insights-title"
+          eyebrow={text.label}
+          title={text.title}
+          lead={text.description}
+          crumbs={[{ label: copy.nav[5] }]}
+        />
         <section className="wrap insights-listing" aria-label={text.title}>
           <div className="insights-grid" data-reveal-group>
             {text.topics.map((topic, index) => (
               <article
-                className={`insight-topic ${index === 0 ? 'insight-topic-featured' : ''}`}
+                className="insight-topic"
                 key={topic}
                 data-reveal
-                data-reveal-stagger-index={index % 3}
+                data-reveal-stagger-index={index % 4}
               >
                 <figure className="insight-topic-image">
                   <Image
-                    src={`/assets/images/${insightImages[index]}`}
+                    src={`/assets/images/${insightImages[index % insightImages.length]}`}
                     alt=""
                     fill
-                    sizes={
-                      index === 0
-                        ? '(max-width: 800px) 90vw, 60vw'
-                        : '(max-width: 800px) 90vw, 32vw'
-                    }
+                    sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 23vw"
                   />
-                  <span className="insight-topic-number">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
                 </figure>
                 <div className="insight-topic-copy">
                   <span className="insight-topic-status">{text.upcoming}</span>

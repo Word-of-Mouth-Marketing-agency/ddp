@@ -11,6 +11,9 @@ export const insightsCopy = {
       'FCL or LCL? A Practical Cost Guide',
       'How to Avoid Demurrage and Detention Charges',
       'Shipping from China to Egypt: A Step-by-Step Guide',
+      'Air Freight vs. Sea Freight: Which Is Right for Your Cargo?',
+      'Documents You Need to Clear Cargo Through Egyptian Customs',
+      'How Warehousing Cuts Your Supply Chain Costs',
     ],
   },
   ar: {
@@ -25,6 +28,9 @@ export const insightsCopy = {
       'حاوية كاملة أم جزئية؟ دليل عملي للتكلفة',
       'كيف تتجنب رسوم الأرضيات والتأخير',
       'الشحن من الصين إلى مصر: دليل خطوة بخطوة',
+      'الشحن الجوي أم البحري: أيهما يناسب شحنتك؟',
+      'المستندات المطلوبة للتخليص الجمركي في مصر',
+      'كيف يقلّل التخزين من تكلفة سلسلة الإمداد',
     ],
   },
 } as const;
@@ -35,4 +41,7 @@ export const insightImages = [
   'sea.webp',
   'faq-port.webp',
   'hero.webp',
+  'air.webp',
+  'questions.webp',
+  'warehouse.webp',
 ] as const;

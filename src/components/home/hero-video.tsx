@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
-const poster = '/assets/images/hero-video-poster-v2.webp';
+const poster = '/assets/images/hero-video-poster-v3.webp';
 
 export function HeroVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -68,7 +68,7 @@ export function HeroVideo() {
           }}
         >
           <source
-            src="/assets/videos/hero-background-v2.mp4"
+            src="/assets/videos/hero-background-v3.mp4"
             type="video/mp4"
           />
         </video>

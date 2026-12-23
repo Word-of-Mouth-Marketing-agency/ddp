@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { PageTitle } from '@/components/home/page-title';
 import { Header } from '@/components/home/controls';
 import { Footer } from '@/components/home/homepage';
 import { FooterScrollToTop } from '@/components/home/footer-controls';
@@ -136,23 +137,14 @@ export default function AboutPage({ locale }: { locale: 'en' | 'ar' }) {
         locale={locale}
       />
       <main id="main-content" tabIndex={-1}>
-        <section className="interior-hero about-page-hero" data-reveal-group>
-          <Image
-            src="/assets/images/hero.webp"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-          />
-          <div className="interior-hero-overlay" />
-          <div className="wrap interior-hero-copy">
-            <p className="eyebrow" data-reveal>
-              {locale === 'ar' ? 'من نحن' : 'About DDP Egypt'}
-            </p>
-            <h1 data-reveal>{text.hero}</h1>
-            <p data-reveal>{text.lead}</p>
-          </div>
-        </section>
+        <PageTitle
+          locale={locale}
+          id="about-title"
+          eyebrow={locale === 'ar' ? 'من نحن' : 'About DDP Egypt'}
+          title={text.hero}
+          lead={text.lead}
+          crumbs={[{ label: text.nav[1] }]}
+        />
         <section className="interior-story" data-reveal-group>
           <div className="wrap interior-story-grid">
             <div className="interior-image" data-reveal>
