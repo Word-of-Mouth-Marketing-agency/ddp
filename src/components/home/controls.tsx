@@ -1,6 +1,13 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { usePathname } from 'next/navigation';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+} from 'react';
 import {
   ArrowRight,
   ChevronDown,
@@ -195,6 +202,123 @@ function NavDropdown({
   );
 }
 
+/** Off-canvas menu links. Items with a panel expand as an accordion. */
+function MobileNav({
+  copy,
+  locale,
+  expanded,
+  onExpand,
+  onNavigate,
+}: {
+  copy: HeaderCopy;
+  locale: 'en' | 'ar';
+  expanded: PanelKind | null;
+  onExpand: (kind: PanelKind | null) => void;
+  onNavigate: () => void;
+}) {
+  const text = homeCopy[locale];
+  const pathname = usePathname().replace(/\/+$/, '');
+  const isCurrent = (href: string) => pathname === href.replace(/\/+$/, '');
+
+  return (
+    <nav className="mobile-menu-nav" aria-label={copy.footerExplore}>
+      <ul>
+        {headerNavigation.map((index, position) => {
+          const href = navHref(index, locale);
+          const kind = navPanelKind(index);
+          const label = index === 6 ? text.careers : copy.nav[index];
+          const isOpen = kind !== null && expanded === kind;
+          return (
+            <li
+              key={index}
+              className="mobile-menu-item"
+              data-open={isOpen}
+              style={{ '--item': position } as CSSProperties}
+            >
+              <div className="mobile-menu-row">
+                <Link
+                  className="mobile-menu-link"
+                  href={href}
+                  aria-current={isCurrent(href) ? 'page' : undefined}
+                  onClick={onNavigate}
+                >
+                  {label}
+                </Link>
+                {kind && (
+                  <button
+                    type="button"
+                    className="mobile-menu-expand"
+                    aria-label={label}
+                    aria-expanded={isOpen}
+                    aria-controls={`mobile-sub-${kind}`}
+                    onClick={() => onExpand(isOpen ? null : kind)}
+                  >
+                    <ChevronDown aria-hidden="true" focusable="false" />
+                  </button>
+                )}
+              </div>
+              {kind && (
+                <div
+                  id={`mobile-sub-${kind}`}
+                  className="mobile-menu-sub"
+                  inert={!isOpen}
+                >
+                  <ul>
+                    {kind === 'services' &&
+                      servicePages.map((service, i) => (
+                        <li key={service.slug}>
+                          <Link
+                            href={`/${locale}/services/${service.slug}/`}
+                            onClick={onNavigate}
+                          >
+                            {text.services[i]?.[0] ?? service.title[locale]}
+                          </Link>
+                        </li>
+                      ))}
+                    {kind === 'industries' &&
+                      text.sectors.map((sector, i) => (
+                        <li key={sector.title}>
+                          <Link
+                            href={`/${locale}/industries/#sector-${i + 1}`}
+                            onClick={onNavigate}
+                          >
+                            {sector.title}
+                          </Link>
+                        </li>
+                      ))}
+                    {kind === 'contact' && (
+                      <>
+                        <li>
+                          <a href={`mailto:${contactEmail}`}>
+                            <Mail aria-hidden="true" />
+                            <span dir="ltr">{contactEmail}</span>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="tel:+201000166284">
+                            <Phone aria-hidden="true" />
+                            <span dir="ltr">+20 100 016 6284</span>
+                          </a>
+                        </li>
+                        <li>
+                          <span className="mobile-menu-address">
+                            <MapPin aria-hidden="true" />
+                            {text.address}
+                          </span>
+                        </li>
+                      </>
+                    )}
+                  </ul>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
 export function Header({
   copy,
   locale,
@@ -203,6 +327,7 @@ export function Header({
   locale: 'en' | 'ar';
 }) {
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState<PanelKind | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -341,6 +466,7 @@ export function Header({
             onClick={() => {
               setLanguageOpen(false);
               restoreFocusOnClose.current = true;
+              setExpanded(null);
               setOpen(!open);
             }}
           >
@@ -472,6 +598,7 @@ export function Header({
           id="mobile-navigation"
           ref={mobilePanel}
           className="mobile-menu-panel"
+          data-lenis-prevent
           role="dialog"
           aria-modal={open}
           aria-label={copy.footerExplore}
@@ -498,7 +625,9 @@ export function Header({
           }}
         >
           <div className="mobile-menu-header">
-            <span className="mobile-menu-label">{copy.footerExplore}</span>
+            <a className="brand" href={`/${locale}`} aria-label="DDP Egypt">
+              <Brand />
+            </a>
             <button
               ref={closeButton}
               className="mobile-menu-close"
@@ -509,67 +638,13 @@ export function Header({
               <X className="ui-icon" aria-hidden="true" focusable="false" />
             </button>
           </div>
-          <nav className="mobile-menu-nav" aria-label={copy.footerExplore}>
-            {headerNavigation.map((index) =>
-              index === 0 ? (
-                <Link
-                  key={index}
-                  href={`/${locale}/`}
-                  onClick={() => closeMobileMenu()}
-                >
-                  {copy.nav[index]}
-                </Link>
-              ) : index === 2 ? (
-                <Link
-                  key={index}
-                  href={`/${locale}/services`}
-                  onClick={() => closeMobileMenu()}
-                >
-                  {copy.nav[index]}
-                </Link>
-              ) : index === 3 ? (
-                <Link
-                  key={index}
-                  href={`/${locale}/industries`}
-                  onClick={() => closeMobileMenu()}
-                >
-                  {copy.nav[index]}
-                </Link>
-              ) : index === 5 ? (
-                <Link
-                  key={index}
-                  href={`/${locale}/insights`}
-                  onClick={() => closeMobileMenu()}
-                >
-                  {copy.nav[index]}
-                </Link>
-              ) : index === 4 ? (
-                <Link
-                  key={index}
-                  href={`/${locale}/contact`}
-                  onClick={() => closeMobileMenu()}
-                >
-                  {copy.nav[index]}
-                </Link>
-              ) : index === 1 ? (
-                <Link
-                  key={index}
-                  href={`/${locale}/about`}
-                  onClick={() => closeMobileMenu()}
-                >
-                  {copy.nav[index]}
-                </Link>
-              ) : (
-                <Link
-                  key={index}
-                  href={`/${locale}/careers`}
-                  onClick={() => closeMobileMenu()}
-                >
-                  {homeCopy[locale].careers}
-                </Link>
-              ),
-            )}
-          </nav>
+          <MobileNav
+            copy={copy}
+            locale={locale}
+            expanded={expanded}
+            onExpand={setExpanded}
+            onNavigate={() => closeMobileMenu()}
+          />
           <div className="mobile-menu-quote">
             <QuoteLink
               href={`/${locale}/contact#quote-form`}
