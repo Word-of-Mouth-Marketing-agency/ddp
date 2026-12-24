@@ -149,7 +149,7 @@ export default function AboutPage({ locale }: { locale: 'en' | 'ar' }) {
           <div className="wrap interior-story-grid">
             <div className="interior-image" data-reveal>
               <Image
-                src="/assets/images/warehouse.webp"
+                src="/assets/images/about-logistics-hub.webp"
                 alt=""
                 fill
                 sizes="(max-width: 800px) 100vw, 44vw"

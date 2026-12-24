@@ -4010,3 +4010,33 @@ html[dir='rtl'] .carousel-arrow svg {
     grid-template-columns: 1fr;
   }
 }
+
+/* Portrait hero media on phones: keep the subject centred */
+@media (max-width: 767px) {
+  .hero-video-poster,
+  .hero-background-video,
+  [dir='rtl'] .hero-video-poster,
+  [dir='rtl'] .hero-background-video {
+    object-position: center;
+  }
+}
+
+/* About: portrait artwork shown whole */
+.interior-image {
+  min-height: 0;
+  aspect-ratio: 4 / 5;
+  align-self: center;
+}
+@media (max-width: 800px) {
+  .interior-image {
+    min-height: 0;
+  }
+}
+
+.hero-media picture {
+  position: absolute;
+  inset: 0;
+}
+.hero-media .hero-video-poster {
+  display: block;
+}
